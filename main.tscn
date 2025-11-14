@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://sld3mi3o78hu"]
+
+[ext_resource type="Script" uid="uid://cod30o1bxnjb5" path="res://player.gd" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://b7um4g4roq4wc" path="res://chaser_npc.gd" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://c1db0jkqxhg66" path="res://Assetas/creepy-teen-girl/creepy_teen_girl.glb" id="3_lquwl"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_i3pqv"]
+size = Vector2(10, 10)
+
+[node name="Main" type="Node3D"]
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8954778, 1.5308332)
+disable_mode = 1
+script = ExtResource("1_h2yge")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+transform = Transform3D(0.99963456, 0, -0.027031858, 0, 1, 0, 0.027031858, 0, 0.99963456, 0, 1.1039702, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
+
+[node name="ChaserNPC" type="CharacterBody3D" parent="."]
+script = ExtResource("2_1bvp3")
+
+[node name="Sketchfab_Scene" parent="ChaserNPC" instance=ExtResource("3_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4589944, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ChaserNPC"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("PlaneMesh_i3pqv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
