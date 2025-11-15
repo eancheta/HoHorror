@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://c6lmhpfx5c1tw"]
+
+[ext_resource type="PackedScene" uid="uid://cu4n4oek4dvac" path="res://Assetas/Hammer/hammer.glb" id="1_hb3je"]
+
+[node name="ItemRoot" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 0.6211478, -0.78369343, 0, 0.78369343, 0.6211478, 0, 0, 0)
+
+[node name="Sketchfab_Scene" parent="." instance=ExtResource("1_hb3je")]
+transform = Transform3D(1, 0, 0, 0, 0.62932044, -0.7771461, 0, 0.7771461, 0.62932044, 0, 0, 0)
