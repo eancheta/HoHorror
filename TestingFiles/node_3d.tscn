@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://c0vyd7cbdlkmw"]
+
+[ext_resource type="PackedScene" uid="uid://bp1frw60nw627" path="res://Assetas/Hospital 1/abandoned_hospital_part_two.glb" id="1_noarx"]
+[ext_resource type="PackedScene" uid="uid://xg7r6gvvy40h" path="res://MainFolder/Player/player.tscn" id="2_a0tk4"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Sketchfab_Scene" parent="." instance=ExtResource("1_noarx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18523157, 0, -0.836462)
+
+[node name="Player" parent="Sketchfab_Scene" instance=ExtResource("2_a0tk4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.986098, 0)

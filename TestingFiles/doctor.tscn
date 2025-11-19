@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://coe3s7k3cyyrq"]
+
+[ext_resource type="PackedScene" uid="uid://6ytsk8hlvh7q" path="res://Assets/NPC/Doctorloop/DOCTOR.glb" id="1_s3mv2"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uvs61"]
+animation = &"metarigAction"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_17q2q"]
+animation = &"metarigAction"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_ve21h"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_uvs61")
+blend_point_0/pos = 1.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_17q2q")
+blend_point_1/pos = 0.0
+min_space = 0.0
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_xly8e"]
+graph_offset = Vector2(-23.090912, -10.36364)
+nodes/output/position = Vector2(420, 200)
+nodes/BlendSpace1D/node = SubResource("AnimationNodeBlendSpace1D_ve21h")
+nodes/BlendSpace1D/position = Vector2(140, 200)
+node_connections = [&"output", 0, &"BlendSpace1D"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_s3mv2"]
+
+[node name="DOCTOR" instance=ExtResource("1_s3mv2")]
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="1"]
+tree_root = SubResource("AnimationNodeBlendTree_xly8e")
+anim_player = NodePath("../AnimationPlayer")
+parameters/BlendSpace1D/blend_position = 0.0
+
+[node name="AnimationPlayer" parent="." index="2"]
+deterministic = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="3"]
+transform = Transform3D(2000, 0, 0, 0, 2000, 0, 0, 0, 2000, 0, 0, 0)
+mesh = SubResource("PlaneMesh_s3mv2")
