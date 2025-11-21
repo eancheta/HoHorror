@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://b22tx3yu40k7m"]
+
+[ext_resource type="Script" uid="uid://6ilgauqnejxb" path="res://Items/ItemScript/hammer_pickup.gd" id="1_n4seo"]
+[ext_resource type="PackedScene" uid="uid://yltqocbfft71" path="res://Items/HammerRoot.tscn" id="2_k43ka"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tob1u"]
+size = Vector3(0.30822754, 1.3703766, 1)
+
+[node name="HammerPickup" type="Node3D"]
+script = ExtResource("1_n4seo")
+
+[node name="HammerRoot" parent="." instance=ExtResource("2_k43ka")]
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0.020159911, 0.13210467, 0.09694967)
+shape = SubResource("BoxShape3D_tob1u")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

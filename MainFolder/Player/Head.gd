@@ -3,13 +3,22 @@ extends Node3D
 # ================================
 # --- Camera / Mouse Look ---
 # ================================
-var sensitivity := 0.2        # Mouse sensitivity
-var x_rotation := 0.0         # Vertical rotation tracker (pitch)
+var sensitivity := 0.2
+var x_rotation := 0.0
 
 # ================================
 # --- Items / Inventory ---
 # ================================
 var equipped_item: Node3D = null
+
+# Player inventory slots (null means empty)
+var inventory := {
+	1: null,
+	2: null,
+	3: null,
+	4: null
+}
+
 var item_scenes := {
 	"hammer": preload("res://Items/HammerRoot.tscn")
 }
@@ -26,14 +35,8 @@ var camera: Camera3D
 var hand_socket: Node3D
 
 func _ready():
-	# Cache camera and hand socket references
 	camera = get_node_or_null("Camera3D")
-	if camera == null:
-		push_error("Camera3D node not found! Check Player hierarchy.")
-
 	hand_socket = get_node_or_null("Camera3D/HandSocket")
-	if hand_socket == null:
-		push_error("HandSocket node not found! Check Player hierarchy.")
 
 # ================================
 # --- Input Handling ---
@@ -42,76 +45,92 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.is_action_pressed("Change POV"):
 		mouse_delta = event.relative
 
-	# Toggle equip/unequip with one key
+	# Equip slot 1 → if inventory[1] has item
 	if event.is_action_pressed("Equip Item 1"):
-		if equipped_item:
-			print("DEBUG: Toggle → Unequip")
-			unequip_item()
-		else:
-			print("DEBUG: Toggle → Equip")
-			equip_item("hammer")
+		_try_equip_from_slot(1)
+
+	if event.is_action_pressed("Equip Item 2"):
+		_try_equip_from_slot(2)
+
+	if event.is_action_pressed("Equip Item 3"):
+		_try_equip_from_slot(3)
+
+	if event.is_action_pressed("Equip Item 4"):
+		_try_equip_from_slot(4)
+
+# ================================
+# --- Equip From Slot ---
+# ================================
+func _try_equip_from_slot(slot:int):
+	var item_name = inventory[slot]
+
+	if item_name == null:
+		print("Slot ", slot, " is empty")
+		return
+
+	# Toggle unequip if the same item is equipped
+	if equipped_item and equipped_item.name == item_name:
+		unequip_item()
+		return
+
+	equip_item(item_name)
 
 # ================================
 # --- Frame Update ---
 # ================================
 func _process(delta):
 	if mouse_delta != Vector2.ZERO:
-		# Rotate player (yaw)
 		get_parent().rotate_y(deg_to_rad(-mouse_delta.x * sensitivity))
 
-		# Rotate camera (pitch)
-		if camera != null:
+		if camera:
 			x_rotation = clamp(x_rotation - mouse_delta.y * sensitivity, -90, 90)
 			camera.rotation_degrees.x = x_rotation
 
-		# Reset mouse delta
 		mouse_delta = Vector2.ZERO
+
+# ================================
+# --- Pick Up Item Function ---
+# ================================
+func pickup_item(item_name:String):
+	# Find empty slot
+	for slot in inventory.keys():
+		if inventory[slot] == null:
+			inventory[slot] = item_name
+			print("Picked up ", item_name, " → Slot ", slot)
+			return
+
+	print("Inventory Full! Cannot pick up ", item_name)
 
 # ================================
 # --- Equip Item Function ---
 # ================================
 func equip_item(item_name: String):
 	if item_name in item_scenes:
-		# Remove currently equipped item
+
 		if equipped_item:
 			equipped_item.queue_free()
-			print("DEBUG: Removed old item")
 
-		if hand_socket != null:
-			equipped_item = item_scenes[item_name].instantiate()
-			hand_socket.add_child(equipped_item)
+		equipped_item = item_scenes[item_name].instantiate()
+		hand_socket.add_child(equipped_item)
 
-			# Reset transform & scale
-			equipped_item.transform = Transform3D.IDENTITY
-			equipped_item.scale = Vector3.ONE
+		equipped_item.transform = Transform3D.IDENTITY
+		equipped_item.scale = Vector3.ONE
 
-			# Adjustments for hammer
-			if item_name == "hammer":
-				var t = equipped_item.transform
-				t.origin.y -= 0.15
-				equipped_item.transform = t
-				equipped_item.rotation_degrees = Vector3(-10, 0, 0)
+		if item_name == "hammer":
+			var t = equipped_item.transform
+			t.origin.y -= 0.15
+			equipped_item.transform = t
+			equipped_item.rotation_degrees = Vector3(-10, 0, 0)
 
-			# Debug info
-			print("DEBUG: Instantiated item:", equipped_item.name)
-			print("DEBUG: HandSocket global pos:", hand_socket.global_transform.origin)
-			print("DEBUG: Item global pos:", equipped_item.global_transform.origin)
-			print("DEBUG: Item rotation:", equipped_item.rotation_degrees)
-			print("DEBUG: Item scale:", equipped_item.scale)
-
-			for child in equipped_item.get_children():
-				if child != null:
-					print("   Name:", child.name)
-					if child is MeshInstance3D:
-						print("      Mesh bounds:", child.get_aabb())
-		else:
-			print("DEBUG: Cannot equip item; HandSocket is null")
+		print("Equipped: ", item_name)
+	else:
+		print("Error: Item not found in item_scenes")
 
 # ================================
 # --- Unequip Item Function ---
 # ================================
 func unequip_item():
 	if equipped_item:
-		print("DEBUG: Item unequipped:", equipped_item.name)
+		print("Unequipped: ", equipped_item.name)
 		equipped_item.queue_free()
 		equipped_item = null
