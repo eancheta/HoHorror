@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3 uid="uid://dm1n3qalwn343"]
+
+[ext_resource type="PackedScene" uid="uid://tnsjnk5mv6sf" path="res://Assets/NPC/Doctor/DOCTOR40.glb" id="1_kqfxr"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_64kwd"]
+animation = &"metarigAction"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1st6s"]
+animation = &"metarigAction"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_lfrnh"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_64kwd")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_1st6s")
+blend_point_1/pos = 1.0
+min_space = 0.0
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_61pfp"]
+nodes/output/position = Vector2(680, 160)
+nodes/BlendSpace1D/node = SubResource("AnimationNodeBlendSpace1D_lfrnh")
+nodes/BlendSpace1D/position = Vector2(260, 80)
+node_connections = [&"output", 0, &"BlendSpace1D"]
+
+[node name="DOCTOR40" instance=ExtResource("1_kqfxr")]
+
+[node name="Skeleton3D" parent="metarig" index="4"]
+bones/8/position = Vector3(-0.0014939415, 0.19445768, -0.018711776)
+bones/8/rotation = Quaternion(-0.40246317, 0.5231282, -0.6551067, 0.36768955)
+bones/9/rotation = Quaternion(0.034598123, -0.011504496, -0.025858946, 0.99900043)
+bones/10/rotation = Quaternion(0.018672252, -0.063777976, 0.06859915, 0.9954285)
+bones/12/position = Vector3(-0.0063682604, 0.16685505, -0.032918055)
+bones/12/rotation = Quaternion(-0.41459286, -0.5255874, 0.653197, 0.35384244)
+bones/13/rotation = Quaternion(0.07614241, 0.13432181, -0.005879812, 0.9879906)
+bones/19/position = Vector3(0.09500741, 0.043211598, 0.032994658)
+bones/19/rotation = Quaternion(0.98473287, 0, 0, 0.17407277)
+bones/20/rotation = Quaternion(0.11590396, 0.032103132, 0.014658017, 0.9926333)
+bones/21/rotation = Quaternion(-0.56037575, -0.0040751835, -0.0010842022, 0.82822776)
+bones/24/rotation = Quaternion(0.98651487, 0, 0, 0.16367179)
+bones/25/rotation = Quaternion(0.087541506, 0, 0, 0.99616086)
+bones/26/rotation = Quaternion(-0.51325613, -0.0026693528, 0.006570126, 0.8582063)
+
+[node name="AnimationPlayer" parent="." index="1"]
+autoplay = "metarigAction"
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2"]
+reset_on_save = false
+tree_root = SubResource("AnimationNodeBlendTree_61pfp")
+anim_player = NodePath("../AnimationPlayer")
+parameters/BlendSpace1D/blend_position = 0.009803922

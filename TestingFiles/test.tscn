@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dkvxfv1w43m4p"]
+
+[ext_resource type="PackedScene" uid="uid://tnsjnk5mv6sf" path="res://Assets/NPC/Doctor/DOCTOR40.glb" id="1_btich"]
+[ext_resource type="PackedScene" uid="uid://bp1frw60nw627" path="res://Assets/Map/Hospital 1/abandoned_hospital_part_two.glb" id="2_kdrp2"]
+[ext_resource type="PackedScene" uid="uid://xg7r6gvvy40h" path="res://MainFolder/Player/player.tscn" id="3_plsg0"]
+
+[node name="DOCTOR40" instance=ExtResource("1_btich")]
+
+[node name="Skeleton3D" parent="metarig" index="4"]
+transform = Transform3D(0.012, 0, 0, 0, 0.012, 0, 0, 0, 0.012, 0.8472808, -0.084912695, -0.0009226911)
+bones/13/rotation = Quaternion(0.048834212, -0.02605373, -0.119814485, 0.99125224)
+bones/20/rotation = Quaternion(0.08754152, 0, 0, 0.9961609)
+bones/25/rotation = Quaternion(0.08754152, 0, 0, 0.9961609)
+
+[node name="Sketchfab_Scene" parent="." index="2" instance=ExtResource("2_kdrp2")]
+
+[node name="Player" parent="Sketchfab_Scene" index="1" instance=ExtResource("3_plsg0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8620453, 7.946373, 0)
