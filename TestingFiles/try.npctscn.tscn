@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://bd2slmdy35bdu"]
+
+[ext_resource type="PackedScene" uid="uid://8pcodoextxve" path="res://MainFolder/NPC/doctor.tscn" id="1_kw31i"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jp356"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(4000, 0, 0, 0, 4000, 0, 0, 0, 4000, 0, 0, 0)
+mesh = SubResource("PlaneMesh_jp356")
+
+[node name="DOCTOR" parent="." instance=ExtResource("1_kw31i")]
