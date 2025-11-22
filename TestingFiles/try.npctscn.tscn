@@ -1,13 +1,25 @@
-[gd_scene load_steps=3 format=3 uid="uid://bd2slmdy35bdu"]
+[gd_scene load_steps=5 format=3 uid="uid://bd2slmdy35bdu"]
 
 [ext_resource type="PackedScene" uid="uid://8pcodoextxve" path="res://MainFolder/NPC/doctor.tscn" id="1_kw31i"]
+[ext_resource type="PackedScene" uid="uid://xg7r6gvvy40h" path="res://MainFolder/Player/player.tscn" id="2_jp356"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_jp356"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_kw31i"]
+data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
 
 [node name="Node3D" type="Node3D"]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(4000, 0, 0, 0, 4000, 0, 0, 0, 4000, 0, 0, 0)
+transform = Transform3D(4000, 0, 0, 0, 4000, 0, 0, 0, 4000, -3, -10.982151, 10)
 mesh = SubResource("PlaneMesh_jp356")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_kw31i")
+
 [node name="DOCTOR" parent="." instance=ExtResource("1_kw31i")]
+
+[node name="Player" parent="." instance=ExtResource("2_jp356")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -52.106804, 101.35857, 118.541595)
