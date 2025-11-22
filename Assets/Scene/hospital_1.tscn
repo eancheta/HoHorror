@@ -331,6 +331,9 @@ shape = SubResource("ConcavePolygonShape3D_gw8ph")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/MemoryZone01_fbx/RootNode/MZ1/door15/door15_90_m_0/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_ehlee")
 
+[node name="door8_91_m_0" parent="Sketchfab_model/MemoryZone01_fbx/RootNode/MZ1/door8" index="0"]
+transform = Transform3D(1, 7.1054274e-15, 0, -7.1054274e-15, 1, 0, 0, 0, 1, 5.3892593, -10.891357, -8.745374)
+
 [node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_model/MemoryZone01_fbx/RootNode/MZ1/door3/door3_91_m_0" index="0"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/MemoryZone01_fbx/RootNode/MZ1/door3/door3_91_m_0/StaticBody3D" index="0"]
