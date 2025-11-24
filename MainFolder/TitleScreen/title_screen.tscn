@@ -1,0 +1,67 @@
+[gd_scene load_steps=5 format=3 uid="uid://b4yhyos3nr4u6"]
+
+[ext_resource type="Script" uid="uid://hl44ka5hqmof" path="res://title_screen.gd" id="1_acjiv"]
+[ext_resource type="Texture2D" uid="uid://chpn6x0xbhjew" path="res://Assets/Images/bgtry.png" id="2_wglm6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ec4x7"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_gvweo"]
+color = Color(0, 0, 0.8901961, 1)
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchor_left = -0.22700001
+anchor_top = -0.202
+anchor_right = 0.73200005
+anchor_bottom = 0.48000002
+offset_left = 295.50403
+offset_top = 165.89601
+offset_right = -803.26404
+offset_bottom = -271.04
+script = ExtResource("1_acjiv")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -6.3230004
+anchor_top = -3.236
+anchor_right = 20.781
+anchor_bottom = 7.4420004
+offset_left = 2.9380035
+offset_top = -16.82
+offset_right = 994.31396
+offset_bottom = 568.79
+texture = ExtResource("2_wglm6")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 4.5750003
+anchor_top = -1.575
+anchor_right = 9.325001
+offset_left = 417.55
+offset_top = 106.875
+offset_right = 557.05
+offset_bottom = 149.0
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ec4x7")
+text = "MY GAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 4.675
+anchor_top = 0.725
+anchor_right = 9.1
+anchor_bottom = 2.025
+offset_left = 419.95
+offset_top = 210.375
+offset_right = 570.4
+offset_bottom = 255.875
+theme_override_font_sizes/font_size = 31
+theme_override_styles/hover_pressed = SubResource("StyleBoxLine_gvweo")
+text = "Start Game"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
