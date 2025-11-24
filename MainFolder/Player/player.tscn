@@ -24,3 +24,7 @@ script = ExtResource("2_4ntmi")
 
 [node name="HandSocket" type="Node3D" parent="Head/Camera3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.2, -0.5)
+
+[node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 0.014956946, -0.9998881, 0, 0.9998881, 0.014956946, 0, -0.17959917, -0.3587796)
+collide_with_areas = true

@@ -31,10 +31,11 @@ shadow_enabled = true
 [node name="Hospital_1" parent="." instance=ExtResource("1_ltmav")]
 
 [node name="Hospital_2" parent="." instance=ExtResource("2_56fwt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010719299, 0.038654327, 0.017430305)
 
 [node name="Hospital_3" parent="." instance=ExtResource("3_h71jn")]
 
 [node name="Hospital_4" parent="." instance=ExtResource("4_gqlvq")]
 
 [node name="Player" parent="." instance=ExtResource("5_eacno")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0567024, 0.6267657)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.22001, 1.0567024, -12.012333)
