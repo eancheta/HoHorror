@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://dabgawpkglo5d"]
+[gd_scene load_steps=3 format=3 uid="uid://dabgawpkglo5d"]
 
 [ext_resource type="PackedScene" uid="uid://dfr0706msol4p" path="res://TestingFiles/world.tscn" id="1_8dwba"]
+[ext_resource type="PackedScene" uid="uid://8pcodoextxve" path="res://MainFolder/NPC/doctor.tscn" id="2_w2ug6"]
 
 [node name="World" instance=ExtResource("1_8dwba")]
 
@@ -9,3 +10,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68483734, 0.31660843, 0.38
 
 [node name="Player" parent="." index="6"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.857346, 1.0567024, -21.62133)
+
+[node name="Chaser" type="CharacterBody3D" parent="." index="7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010719299, 0.038654327, 0.017430305)
+
+[node name="DOCTOR" parent="Chaser" index="0" instance=ExtResource("2_w2ug6")]
+transform = Transform3D(0.012, 0, 0, 0, 0.012, 0, 0, 0, 0.012, 27.762154, 0, 0)
