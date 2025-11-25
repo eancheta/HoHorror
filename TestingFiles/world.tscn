@@ -34,6 +34,7 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010719299, 0.038654327, 0.017430305)
 
 [node name="Hospital_3" parent="." instance=ExtResource("3_h71jn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.018650055, -0.033348083, 0.058660507)
 
 [node name="Hospital_4" parent="." instance=ExtResource("4_gqlvq")]
 
