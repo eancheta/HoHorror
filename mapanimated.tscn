@@ -8,11 +8,14 @@
 [node name="Hospital_1" parent="." index="2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01776743, 0.019845724, 0.0032131672)
 
+[node name="Hospital_2" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011, 0, 0.017)
+
 [node name="Hospital_3" parent="." index="4"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68483734, 0.31660843, 0.3874855)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009, 0, -0.071)
 
 [node name="Player" parent="." index="6"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.857346, 1.0567024, -21.62133)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 52.116497, 9.511684, 4.303501)
 
 [node name="Chaser" type="CharacterBody3D" parent="." index="7"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.56324, 1.1346512, 0.017430305)
