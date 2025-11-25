@@ -25,18 +25,18 @@ node_connections = [&"output", 0, &"BlendSpace1D"]
 
 [node name="Skeleton3D" parent="metarig" index="4"]
 bones/8/position = Vector3(-0.0014939415, 0.19445768, -0.018711776)
-bones/8/rotation = Quaternion(-0.40246317, 0.5231282, -0.6551067, 0.36768955)
-bones/9/rotation = Quaternion(0.034598123, -0.011504496, -0.025858946, 0.99900043)
-bones/10/rotation = Quaternion(0.018672252, -0.063777976, 0.06859915, 0.9954285)
+bones/8/rotation = Quaternion(-0.39530733, 0.5304606, -0.6479498, 0.377498)
+bones/9/rotation = Quaternion(0.03607494, -0.002105, -0.020418148, 0.9991383)
+bones/10/rotation = Quaternion(0.02177796, -0.06793932, -0.021910392, 0.9972111)
 bones/12/position = Vector3(-0.0063682604, 0.16685505, -0.032918055)
 bones/12/rotation = Quaternion(-0.41459286, -0.5255874, 0.653197, 0.35384244)
-bones/13/rotation = Quaternion(0.07614241, 0.13432181, -0.005879812, 0.9879906)
+bones/13/rotation = Quaternion(0.21508636, 0.20969269, 0.0026516595, 0.9538133)
 bones/19/position = Vector3(0.09500741, 0.043211598, 0.032994658)
-bones/19/rotation = Quaternion(0.98473287, 0, 0, 0.17407277)
-bones/20/rotation = Quaternion(0.11590396, 0.032103132, 0.014658017, 0.9926333)
+bones/19/rotation = Quaternion(0.9606208, 0, 0, 0.27786255)
+bones/20/rotation = Quaternion(0.2518687, 0.020380482, 0.0026489254, 0.96754324)
 bones/21/rotation = Quaternion(-0.56037575, -0.0040751835, -0.0010842022, 0.82822776)
-bones/24/rotation = Quaternion(0.98651487, 0, 0, 0.16367179)
-bones/25/rotation = Quaternion(0.087541506, 0, 0, 0.99616086)
+bones/24/rotation = Quaternion(0.9864924, 0, 0, 0.16380718)
+bones/25/rotation = Quaternion(0.08754555, -2.5767962e-05, -1.7754295e-06, 0.9961606)
 bones/26/rotation = Quaternion(-0.51325613, -0.0026693528, 0.006570126, 0.8582063)
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="2"]
