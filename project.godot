@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="HoHorror"
-run/main_scene="uid://bd2slmdy35bdu"
+run/main_scene="uid://b4yhyos3nr4u6"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
