@@ -4,10 +4,6 @@ extends Area3D
 
 var players_inside = []
 
-func _ready():
-	connect("body_entered", Callable(self, "_on_body_entered"))
-	connect("body_exited", Callable(self, "_on_body_exited"))
-
 func _process(delta):
 	for player in players_inside:
 		if not player: 
