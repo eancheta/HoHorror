@@ -20,7 +20,7 @@ var inventory := {
 }
 
 var item_scenes := {
-	"hammer": preload("res://Items/HammerRoot.tscn")
+	"Hammer": preload("res://Items/HammerRoot.tscn")
 }
 
 # ================================

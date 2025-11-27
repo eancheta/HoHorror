@@ -1,10 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://dfr0706msol4p"]
+[gd_scene load_steps=10 format=3 uid="uid://dfr0706msol4p"]
 
 [ext_resource type="PackedScene" uid="uid://cc56tw4kdtyht" path="res://Assets/Scene/hospital_1.tscn" id="1_ltmav"]
 [ext_resource type="PackedScene" uid="uid://dg41jdj5wdwsv" path="res://Assets/Scene/hospital_2.tscn" id="2_56fwt"]
 [ext_resource type="PackedScene" uid="uid://cajl65iwhfwbu" path="res://Assets/Scene/hospital_3.tscn" id="3_h71jn"]
 [ext_resource type="PackedScene" uid="uid://cru4ewhsnv64f" path="res://Assets/Scene/hospital_4.tscn" id="4_gqlvq"]
 [ext_resource type="PackedScene" uid="uid://xg7r6gvvy40h" path="res://MainFolder/Player/player.tscn" id="5_eacno"]
+[ext_resource type="PackedScene" uid="uid://b22tx3yu40k7m" path="res://Items/HammerPickup.tscn" id="6_56fwt"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_v5ps3"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -40,3 +41,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.018650055, -0.033348083, 0
 
 [node name="Player" parent="." instance=ExtResource("5_eacno")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.22001, 1.0567024, -12.012333)
+
+[node name="HammerPickup" parent="." instance=ExtResource("6_56fwt")]
+transform = Transform3D(-0.013682935, 0.99990636, 0, -0.99990636, -0.013682935, 0, 0, 0, 1, 53.31623, 0.08514041, -11.75189)

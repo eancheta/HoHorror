@@ -1,6 +1,6 @@
 extends Node3D
 
-@export var item_name: String = "hammer"
+@export var item_name: String = "Hammer"
 
 var player_in_range = null
 
@@ -9,8 +9,8 @@ func _ready():
 	$Area3D.body_exited.connect(_on_body_exited)
 
 func _on_body_entered(body):
-	if body.name == "Player": # adjust if your player name differs
-		player_in_range = body
+	if body.name == "Player":
+		player_in_range = body.get_node("Head")
 		print("Player can pick up ", item_name)
 
 func _on_body_exited(body):
@@ -18,9 +18,9 @@ func _on_body_exited(body):
 		player_in_range = null
 
 func _process(delta):
-	if player_in_range and Input.is_action_just_pressed("Pickup"):
+	if player_in_range and Input.is_action_just_pressed("interact"):
 		player_in_range.pickup_item(item_name)
-		queue_free()  # Remove from world
+		queue_free()
 
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
