@@ -1,0 +1,42 @@
+[gd_scene load_steps=9 format=3 uid="uid://dfr0706msol4p"]
+
+[ext_resource type="PackedScene" uid="uid://cc56tw4kdtyht" path="res://Assets/Scene/hospital_1.tscn" id="1_ltmav"]
+[ext_resource type="PackedScene" uid="uid://dg41jdj5wdwsv" path="res://Assets/Scene/hospital_2.tscn" id="2_56fwt"]
+[ext_resource type="PackedScene" uid="uid://cajl65iwhfwbu" path="res://Assets/Scene/hospital_3.tscn" id="3_h71jn"]
+[ext_resource type="PackedScene" uid="uid://cru4ewhsnv64f" path="res://Assets/Scene/hospital_4.tscn" id="4_gqlvq"]
+[ext_resource type="PackedScene" uid="uid://xg7r6gvvy40h" path="res://MainFolder/Player/player.tscn" id="5_eacno"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_v5ps3"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_g25nr"]
+sky_material = SubResource("ProceduralSkyMaterial_v5ps3")
+
+[sub_resource type="Environment" id="Environment_8ihhi"]
+background_mode = 2
+sky = SubResource("Sky_g25nr")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="World" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_8ihhi")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Hospital_1" parent="." instance=ExtResource("1_ltmav")]
+
+[node name="Hospital_2" parent="." instance=ExtResource("2_56fwt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010719299, 0.038654327, 0.017430305)
+
+[node name="Hospital_3" parent="." instance=ExtResource("3_h71jn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.018650055, -0.033348083, 0.058660507)
+
+[node name="Hospital_4" parent="." instance=ExtResource("4_gqlvq")]
+
+[node name="Player" parent="." instance=ExtResource("5_eacno")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.22001, 1.0567024, -12.012333)
