@@ -34,9 +34,19 @@ var mouse_delta := Vector2.ZERO
 var camera: Camera3D
 var hand_socket: Node3D
 
+# ================================
+# --- Camera Bobbing ---
+# ================================
+var bob_timer := 0.0
+var bob_speed := 8.0        # How fast camera bobs (faster for sprint)
+var bob_amount := 0.07      # How high/low camera moves
+var cam_base_y := 0.0
+
 func _ready():
 	camera = get_node_or_null("Camera3D")
 	hand_socket = get_node_or_null("Camera3D/HandSocket")
+	if camera:
+		cam_base_y = camera.transform.origin.y
 
 # ================================
 # --- Input Handling ---
@@ -79,14 +89,35 @@ func _try_equip_from_slot(slot:int):
 # --- Frame Update ---
 # ================================
 func _process(delta):
+	var player = get_parent() as CharacterBody3D
+	if not player or not camera:
+		return
+
+	# --- Mouse look ---
 	if mouse_delta != Vector2.ZERO:
-		get_parent().rotate_y(deg_to_rad(-mouse_delta.x * sensitivity))
-
-		if camera:
-			x_rotation = clamp(x_rotation - mouse_delta.y * sensitivity, -90, 90)
-			camera.rotation_degrees.x = x_rotation
-
+		player.rotate_y(deg_to_rad(-mouse_delta.x * sensitivity))
+		x_rotation = clamp(x_rotation - mouse_delta.y * sensitivity, -90, 90)
+		camera.rotation_degrees.x = x_rotation
 		mouse_delta = Vector2.ZERO
+
+	# ================================
+	# --- Camera bobbing ---
+	# ================================
+	var horizontal_speed = Vector3(player.velocity.x, 0, player.velocity.z).length()
+	if horizontal_speed > 0.1:
+		# Faster bob when sprinting
+		var is_sprinting = Input.is_action_pressed("Sprint")
+		bob_timer += delta * bob_speed * (2 if is_sprinting else 1)
+		var bob_offset = sin(bob_timer) * bob_amount
+		var cam_transform = camera.transform
+		cam_transform.origin.y = cam_base_y + bob_offset
+		camera.transform = cam_transform
+	else:
+		# Reset bob when idle
+		bob_timer = 0.0
+		var cam_transform = camera.transform
+		cam_transform.origin.y = lerp(cam_transform.origin.y, cam_base_y, delta * 5.0)
+		camera.transform = cam_transform
 
 # ================================
 # --- Pick Up Item Function ---

@@ -1,25 +1,81 @@
 extends Node3D
 
-var player_near = false
+# --- CONFIG ---
+var open_duration: float = 10.0       # Seconds the door stays open
+var open_distance: float = 3.0        # Distance within which player can open
+
+# --- STATE ---
 var opened = false
-@onready var door_hint = get_node("/root/Hospital_2/DoorHint")
 
-func _process(delta):
-	if player_near and not opened and Input.is_action_just_pressed("interact"):
-		$AnimationPlayer.play("open")
-		opened = true
+# --- EXPORTS ---
+@export var door_hint: Label          # Optional: assign a Label to show hints
+@export var player: Node3D            # Optional: assign your player node
+@export var debug: bool = true        # Enable debug prints
 
-func _on_area_3d_body_entered(body):
-	if body.name == "Player":
-		player_near = true
+@onready var anim_player = $AnimationPlayer
 
-func _on_area_3d_body_exited(body):
-	if body.name == "Player":
-		player_near = false
+# --- HELPER: recursive name search ---
+func find_node_recursive(root: Node, target_name: String) -> Node:
+	if not root:
+		return null
+	if root.name == target_name:
+		return root
+	for child in root.get_children():
+		if child and child is Node:
+			var found = find_node_recursive(child, target_name)
+			if found:
+				return found
+	return null
 
-func _on_Area3D_mouse_entered():
-	door_hint.text = "Door ready to open"
-	door_hint.visible = true
+# --- READY ---
+func _ready() -> void:
+	if debug:
+		print("[Door] ready on node:", get_path())
+		print("[Door] anim_player found:", anim_player != null)
 
-func _on_Area3D_mouse_exited():
-	door_hint.visible = false
+	if door_hint:
+		door_hint.visible = false
+
+	if not player:
+		var scene_root := get_tree().get_current_scene()
+		if scene_root:
+			player = find_node_recursive(scene_root, "Player")
+			if debug and player:
+				print("[Door] player auto-detected:", player)
+			elif debug:
+				print("[Door] player NOT found in current_scene")
+
+# --- INPUT HANDLER ---
+func _input(event: InputEvent) -> void:
+	if not player or opened:
+		return
+	if event is InputEventKey:
+		var key_event := event as InputEventKey
+		if key_event.pressed and not key_event.echo:
+			if key_event.keycode == KEY_E:  # Correct constant in Godot 4
+				var distance = global_transform.origin.distance_to(player.global_transform.origin)
+				if distance <= open_distance:
+					if debug:
+						print("[Door] F pressed within range. Opening door.")
+					open_door()
+				elif debug:
+					print("[Door] F pressed but player too far:", distance)
+
+# --- DOOR LOGIC ---
+func open_door() -> void:
+	if opened:
+		return
+	opened = true
+	if anim_player and anim_player.has_animation("open"):
+		anim_player.play("open")
+	if debug:
+		print("[Door] Door opened.")
+	await get_tree().create_timer(open_duration).timeout
+	close_door()
+
+func close_door() -> void:
+	if anim_player and anim_player.has_animation("open"):
+		anim_player.play_backwards("open")
+	if debug:
+		print("[Door] Door closed.")
+	opened = false
