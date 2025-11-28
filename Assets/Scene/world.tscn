@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://bnrliih3pt264"]
 
 [ext_resource type="PackedScene" uid="uid://cc56tw4kdtyht" path="res://Assets/Scene/hospital_1.tscn" id="1_d26g8"]
-[ext_resource type="PackedScene" uid="uid://bti5myja5fjyi" path="res://Assets/Scene/hospital_2.tscn" id="2_r2657"]
+[ext_resource type="PackedScene" uid="uid://dg41jdj5wdwsv" path="res://Assets/Scene/hospital_2.tscn" id="2_r2657"]
 [ext_resource type="PackedScene" uid="uid://cajl65iwhfwbu" path="res://Assets/Scene/hospital_3.tscn" id="3_qf0me"]
 [ext_resource type="PackedScene" uid="uid://cru4ewhsnv64f" path="res://Assets/Scene/hospital_4.tscn" id="4_rvunx"]
 [ext_resource type="PackedScene" uid="uid://xg7r6gvvy40h" path="res://MainFolder/Player/player.tscn" id="5_7v3km"]
