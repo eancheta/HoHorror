@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://ddg8a1uk38f0w"]
+
+[ext_resource type="PackedScene" uid="uid://dnx5dc0fnh76e" path="res://MainFolder/NPC/collitionpc/doctor.tscn" id="1_8gp5g"]
+
+[node name="DOCTOR" instance=ExtResource("1_8gp5g")]
+
+[node name="Skeleton3D" parent="metarig" index="0"]
+bones/8/rotation = Quaternion(-0.40208343, 0.5235233, -0.6547286, 0.36821586)
+bones/9/rotation = Quaternion(0.03887891, -0.010950773, -0.022219487, 0.99893683)
+bones/10/rotation = Quaternion(0.018798467, -0.063953154, 0.06501696, 0.9956553)
+bones/13/rotation = Quaternion(0.07599871, 0.12533681, -0.0056107426, 0.9891832)
+bones/19/rotation = Quaternion(0.9852718, 0, 0, 0.17099598)
+bones/20/rotation = Quaternion(0.11453028, 0.031594265, 0.014005317, 0.9928185)
+bones/24/rotation = Quaternion(0.9864076, 0, 0, 0.16431752)
+bones/25/rotation = Quaternion(0.0877174, -0.00055727933, -2.767236e-05, 0.99614525)
