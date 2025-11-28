@@ -1,62 +1,52 @@
 extends CharacterBody3D
 
-@export var speed := 3.0
-@export var chase_speed := 6.0
-@export var detection_range := 10.0
-@export var roam_radius := 8.0
+@export var speed := 2.0
+@export var chase_speed := 4.0
+@export var chase_range := 10.0
+@export var roam_speed := 1.2
+@export var roam_time := 2.0  # seconds before picking new direction
 
-@export var player: Node3D        # Assign your Player node
-@onready var nav = get_tree().get_first_node_in_group("nav")  # NavigationRegion3D
-
-var target_position: Vector3
-var is_chasing := false
+var player: Node3D = null
+var roam_direction = Vector3.ZERO
+var roam_timer = 0.0
 
 func _ready():
 	randomize()
-	set_new_roam_point()
+	player = get_tree().get_root().find_child("Player", true, false)
 
 func _physics_process(delta):
-	if not nav or not player:
+	if player == null:
 		return
 
-	var npc_pos = global_transform.origin
-	var player_pos = player.global_transform.origin
+	var distance = global_position.distance_to(player.global_position)
 
-	var distance = npc_pos.distance_to(player_pos)
-
-	# --- CHASE MODE ---
-	if distance < detection_range:
-		is_chasing = true
-		target_position = player_pos
+	if distance < chase_range:
+		_chase(delta)
 	else:
-		is_chasing = false
+		_roam(delta)
 
-	# --- PATHFINDING ---
-	var path = nav.get_simple_path(npc_pos, target_position)
+	move_and_slide()
 
-	if path.size() > 1:
-		var direction = (path[1] - npc_pos).normalized()
+# ---------------------------------
+# CHASE PLAYER
+# ---------------------------------
+func _chase(delta):
+	var direction = (player.global_position - global_position).normalized()
+	velocity = direction * chase_speed
 
-		if is_chasing:
-			velocity = direction * chase_speed
-		else:
-			velocity = direction * speed
+# ---------------------------------
+# ROAM RANDOMLY
+# ---------------------------------
+func _roam(delta):
+	roam_timer -= delta
 
-		move_and_slide()
+	if roam_timer <= 0:
+		# Pick a random direction
+		roam_direction = Vector3(
+			randf_range(-1, 1),
+			0,
+			randf_range(-1, 1)
+		).normalized()
+		roam_timer = roam_time
 
-	# --- REACHED ROAM POINT ---
-	if not is_chasing and npc_pos.distance_to(target_position) < 1.5:
-		set_new_roam_point()
-
-	# --- DEBUG PRINT ---
-	print("Chasing:", is_chasing, " Target:", target_position)
-
-# --- RANDOM ROAM POINT ---
-func set_new_roam_point():
-	var origin = global_transform.origin
-	var random_offset = Vector3(
-		randf_range(-roam_radius, roam_radius),
-		0,
-		randf_range(-roam_radius, roam_radius)
-	)
-	target_position = origin + random_offset
+	velocity = roam_direction * roam_speed
