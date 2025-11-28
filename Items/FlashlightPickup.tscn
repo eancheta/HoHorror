@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://x0kkt6641hqg"]
+
+[ext_resource type="Script" uid="uid://b6sipmm8axbju" path="res://Items/ItemScript/flashlight_pickup.gd" id="1_ng18d"]
+[ext_resource type="PackedScene" uid="uid://17ci287ocuc5" path="res://Items/FlashlightRoot.tscn" id="2_tg4m5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wp8qc"]
+size = Vector3(0.8105774, 0.5738373, 0.68048096)
+
+[node name="FlashlightPickup" type="Node3D"]
+script = ExtResource("1_ng18d")
+
+[node name="FlashlightRoot" parent="." instance=ExtResource("2_tg4m5")]
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -0.0026245117, 0.008230209, 0.00037384033)
+shape = SubResource("BoxShape3D_wp8qc")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
