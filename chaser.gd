@@ -25,6 +25,7 @@ func _physics_process(delta):
 	else:
 		_roam(delta)
 
+	# Use move_and_slide for proper collision handling
 	move_and_slide()
 
 # ---------------------------------
@@ -32,7 +33,9 @@ func _physics_process(delta):
 # ---------------------------------
 func _chase(delta):
 	var direction = (player.global_position - global_position).normalized()
-	velocity = direction * chase_speed
+	velocity.x = direction.x * chase_speed
+	velocity.z = direction.z * chase_speed
+	velocity.y = velocity.y  # Keep vertical velocity for gravity if needed
 
 # ---------------------------------
 # ROAM RANDOMLY
@@ -41,7 +44,6 @@ func _roam(delta):
 	roam_timer -= delta
 
 	if roam_timer <= 0:
-		# Pick a random direction
 		roam_direction = Vector3(
 			randf_range(-1, 1),
 			0,
@@ -49,4 +51,6 @@ func _roam(delta):
 		).normalized()
 		roam_timer = roam_time
 
-	velocity = roam_direction * roam_speed
+	velocity.x = roam_direction.x * roam_speed
+	velocity.z = roam_direction.z * roam_speed
+	velocity.y = velocity.y  # Keep vertical velocity
