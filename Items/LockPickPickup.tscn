@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://dsf8rtx6qctx1"]
+
+[ext_resource type="Script" uid="uid://dsflgpcw58gvx" path="res://Items/ItemScript/lock_pick_pickup.gd" id="1_i0l0k"]
+[ext_resource type="PackedScene" uid="uid://dxlnetc3ah6b8" path="res://Items/LockPickRoot.tscn" id="2_7sw2q"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tg41f"]
+
+[node name="LockPickPickup" type="Node3D"]
+script = ExtResource("1_i0l0k")
+
+[node name="LockPickRoot" parent="." instance=ExtResource("2_7sw2q")]
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("BoxShape3D_tg41f")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

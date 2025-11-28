@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=4 uid="uid://8jw5goclsf07"]
+[gd_scene load_steps=33 format=4 uid="uid://8jw5goclsf07"]
 
 [ext_resource type="PackedScene" uid="uid://dfr0706msol4p" path="res://TestingFiles/world.tscn" id="1_wsyg2"]
 [ext_resource type="PackedScene" uid="uid://xg7r6gvvy40h" path="res://MainFolder/Player/player.tscn" id="2_l6gt0"]
