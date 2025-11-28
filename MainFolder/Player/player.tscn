@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://xg7r6gvvy40h"]
+[gd_scene load_steps=6 format=3 uid="uid://xg7r6gvvy40h"]
 
 [ext_resource type="Script" uid="uid://xeahywavdsu4" path="res://MainFolder/Player/player.gd" id="1_l8h54"]
 [ext_resource type="Script" uid="uid://1t7g6s78j82y" path="res://MainFolder/Player/Head.gd" id="2_4ntmi"]
@@ -7,6 +7,9 @@
 radius = 0.4
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_l8h54"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cnm4t"]
+load_path = "res://.godot/imported/Circle.png-c8f6d1bcd2cac9dab8c2a995e88bbc64.ctex"
 
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_l8h54")
@@ -30,3 +33,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.2, -0.5)
 [node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D"]
 transform = Transform3D(1, 0, 0, 0, 0.014956946, -0.9998881, 0, 0.9998881, 0.014956946, 0, -0.17959917, -0.3587796)
 collide_with_areas = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HandCursor" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 2.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CompressedTexture2D_cnm4t")
+stretch_mode = 3
