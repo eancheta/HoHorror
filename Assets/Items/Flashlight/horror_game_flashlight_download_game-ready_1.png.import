@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://djmbrmitol83q"
+uid="uid://clx57pmjunyh1"
 path.s3tc="res://.godot/imported/horror_game_flashlight_download_game-ready_1.png-65f590ae56f53da6d181366488065788.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "b0c4db445e2309c84ae663927995b26b"
 }
 
 [deps]
