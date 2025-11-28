@@ -5,11 +5,13 @@ extends Node3D
 # ================================
 var sensitivity := 0.2
 var x_rotation := 0.0
+var mouse_delta := Vector2.ZERO
 
 # ================================
 # --- Items / Inventory ---
 # ================================
 var equipped_item: Node3D = null
+var equipped_slot: int = -1
 
 var inventory := {
 	1: null,
@@ -19,20 +21,18 @@ var inventory := {
 }
 
 var item_scenes := {
-	"Hammer": preload("res://Items/HammerRoot.tscn")
+	"Hammer": preload("res://Items/HammerRoot.tscn"),
+	"Flashlight": preload("res://Items/FlashlightRoot.tscn"),
+	"Key": preload("res://Items/KeyRoot.tscn"),
+	"LockPick": preload("res://Items/LockPickPickup.tscn")
 }
-
-# ================================
-# --- Mouse Movement ---
-# ================================
-var mouse_delta := Vector2.ZERO
 
 # ================================
 # --- References ---
 # ================================
 var camera: Camera3D
 var hand_socket: Node3D
-var crosshair: TextureRect  # Always-visible crosshair
+var crosshair: TextureRect
 
 # ================================
 # --- Camera Bobbing ---
@@ -42,34 +42,33 @@ var bob_speed := 8.0
 var bob_amount := 0.07
 var cam_base_y := 0.0
 
+# ================================
+# --- Ready ---
+# ================================
 func _ready():
 	camera = get_node_or_null("Camera3D")
 	hand_socket = get_node_or_null("Camera3D/HandSocket")
-	
-	# --- Setup crosshair ---
+
 	var player_node = get_parent()
 	if player_node.has_node("CanvasLayer/HandCursor"):
 		crosshair = player_node.get_node("CanvasLayer/HandCursor")
 		crosshair.visible = true
-
-
-		# Assign texture
-		crosshair.texture = preload("res://Assets/Images/Circle.png")  # small PNG
+		crosshair.texture = preload("res://Assets/Images/Circle.png")
 	else:
 		crosshair = null
-		print("ERROR: HandCursor (crosshair) not found!")
+		print("ERROR: No crosshair found!")
 
 	if camera:
 		cam_base_y = camera.transform.origin.y
 
-
 # ================================
-# --- Input Handling ---
+# --- Input ---
 # ================================
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.is_action_pressed("Change POV"):
 		mouse_delta = event.relative
 
+	# Toggle equip/unequip items
 	if event.is_action_pressed("Equip Item 1"):
 		_try_equip_from_slot(1)
 	if event.is_action_pressed("Equip Item 2"):
@@ -80,39 +79,46 @@ func _input(event: InputEvent) -> void:
 		_try_equip_from_slot(4)
 
 # ================================
-# --- Equip From Slot ---
+# --- Toggle Equip / Unequip ---
 # ================================
 func _try_equip_from_slot(slot:int):
 	var item_name = inventory[slot]
 	if item_name == null:
 		print("Slot ", slot, " is empty")
 		return
-	if equipped_item and equipped_item.name == item_name:
+
+	# Toggle off if already equipped
+	if equipped_slot == slot:
+		print("Toggling: Unequip slot ", slot)
 		unequip_item()
 		return
-	equip_item(item_name)
+
+	# Equip normally
+	print("Toggling: Equip slot ", slot)
+	equip_item(item_name, slot)
 
 # ================================
-# --- Frame Update ---
+# --- Process ---
 # ================================
 func _process(delta):
 	var player = get_parent() as CharacterBody3D
 	if not player or not camera:
 		return
 
-	# --- Mouse look ---
+	# Mouse look
 	if mouse_delta != Vector2.ZERO:
 		player.rotate_y(deg_to_rad(-mouse_delta.x * sensitivity))
 		x_rotation = clamp(x_rotation - mouse_delta.y * sensitivity, -90, 90)
 		camera.rotation_degrees.x = x_rotation
 		mouse_delta = Vector2.ZERO
 
-	# --- Camera bobbing ---
+	# Camera bobbing
 	var horizontal_speed = Vector3(player.velocity.x, 0, player.velocity.z).length()
 	if horizontal_speed > 0.1:
 		var is_sprinting = Input.is_action_pressed("Sprint")
 		bob_timer += delta * bob_speed * (2 if is_sprinting else 1)
 		var bob_offset = sin(bob_timer) * bob_amount
+
 		var cam_transform = camera.transform
 		cam_transform.origin.y = cam_base_y + bob_offset
 		camera.transform = cam_transform
@@ -121,6 +127,13 @@ func _process(delta):
 		var cam_transform = camera.transform
 		cam_transform.origin.y = lerp(cam_transform.origin.y, cam_base_y, delta * 5.0)
 		camera.transform = cam_transform
+
+	# Flashlight toggle
+	if equipped_item and inventory[equipped_slot] == "Flashlight":
+		var light_node = equipped_item.get_node_or_null("SpotLight3D")
+		if light_node and Input.is_action_just_pressed("Use"):
+			light_node.visible = !light_node.visible
+			print("Flashlight toggled: ", light_node.visible)
 
 # ================================
 # --- Pick Up Item ---
@@ -131,33 +144,66 @@ func pickup_item(item_name:String):
 			inventory[slot] = item_name
 			print("Picked up ", item_name, " → Slot ", slot)
 			return
-	print("Inventory Full! Cannot pick up ", item_name)
+	print("Inventory full! Cannot pick up ", item_name)
 
 # ================================
 # --- Equip Item ---
 # ================================
-func equip_item(item_name: String):
-	if item_name in item_scenes:
-		if equipped_item:
-			equipped_item.queue_free()
-		equipped_item = item_scenes[item_name].instantiate()
-		hand_socket.add_child(equipped_item)
-		equipped_item.transform = Transform3D.IDENTITY
-		equipped_item.scale = Vector3.ONE
-		if item_name == "hammer":
-			var t = equipped_item.transform
-			t.origin.y -= 0.15
-			equipped_item.transform = t
-			equipped_item.rotation_degrees = Vector3(-10, 0, 0)
-		print("Equipped: ", item_name)
-	else:
-		print("Error: Item not found in item_scenes")
+func equip_item(item_name: String, slot:int):
+	if not item_scenes.has(item_name):
+		print("Error: Item not found: ", item_name)
+		return
+
+	# Remove current item
+	if equipped_item:
+		equipped_item.queue_free()
+
+	# Create new item
+	equipped_item = item_scenes[item_name].instantiate()
+	hand_socket.add_child(equipped_item)
+	equipped_item.transform = Transform3D.IDENTITY
+	equipped_item.scale = Vector3.ONE
+
+	# Item-specific positions
+	if item_name == "Hammer":
+		var t = equipped_item.transform
+		t.origin.y -= 0.1
+		equipped_item.transform = t
+		equipped_item.rotation_degrees = Vector3(-10, 0, 0)
+		
+	elif item_name == "Flashlight":
+		var t = equipped_item.transform
+		t.origin.y += 0.1
+		t.origin.x += 0
+		t.origin.z += 0.3
+		equipped_item.transform = t
+		equipped_item.rotation_degrees = Vector3(0, 95, 0)
+	
+	elif item_name == "Key":
+		var t = equipped_item.transform
+		t.origin.y += 0.08
+		t.origin.x += 0.1
+		t.origin.z += 0.1
+		equipped_item.transform = t
+		equipped_item.rotation_degrees = Vector3(6.4, 80, -59.2)
+		
+	elif item_name == "LockPick":
+		var t = equipped_item.transform
+		t.origin.y += 0.08
+		t.origin.x += 0.1
+		t.origin.z += 0.1
+		equipped_item.transform = t
+		equipped_item.rotation_degrees = Vector3(6.4, 100, 92.8)
+
+	equipped_slot = slot
+	print("Equipped ", item_name, " from slot ", slot)
 
 # ================================
 # --- Unequip Item ---
 # ================================
 func unequip_item():
 	if equipped_item:
-		print("Unequipped: ", equipped_item.name)
+		print("Unequipped slot ", equipped_slot)
 		equipped_item.queue_free()
-		equipped_item = null
+	equipped_item = null
+	equipped_slot = -1

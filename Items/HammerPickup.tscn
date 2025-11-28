@@ -4,9 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://yltqocbfft71" path="res://Items/HammerRoot.tscn" id="2_k43ka"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tob1u"]
-size = Vector3(0.30822754, 1.3703766, 1)
+size = Vector3(0.30822754, 0.5288248, 0.4300537)
 
 [node name="HammerPickup" type="Node3D"]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 script = ExtResource("1_n4seo")
 
 [node name="HammerRoot" parent="." instance=ExtResource("2_k43ka")]
@@ -14,7 +15,7 @@ script = ExtResource("1_n4seo")
 [node name="Area3D" type="Area3D" parent="."]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0.020159911, 0.13210467, 0.09694967)
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.020159911, 0.16905904, 0.11373426)
 shape = SubResource("BoxShape3D_tob1u")
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
