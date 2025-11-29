@@ -17,6 +17,9 @@ var tasks = [
 		"desc": "Use the map to find the exit"
 	},
 	{
+		"desc": "Find the Hammer"
+	},
+	{
 		"desc": "Use the Hammer to destroy the planks"
 	}
 ]

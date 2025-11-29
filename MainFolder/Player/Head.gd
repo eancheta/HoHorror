@@ -182,10 +182,12 @@ func equip_item(item_name: String, slot:int):
 	elif item_name == "Key":
 		var t = equipped_item.transform
 		t.origin.y += 0.08
-		t.origin.x += 0.1
-		t.origin.z += 0.1
+		t.origin.x += 0.10
+		t.origin.z += 0.10
 		equipped_item.transform = t
 		equipped_item.rotation_degrees = Vector3(6.4, 80, -59.2)
+
+
 		
 	elif item_name == "LockPick":
 		var t = equipped_item.transform
