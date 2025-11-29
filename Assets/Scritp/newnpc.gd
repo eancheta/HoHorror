@@ -117,7 +117,7 @@ func _trigger_player_touch() -> void:
 	if touch_area:
 		touch_area.monitoring = false
 	# Change scene to TitleScreen
-	get_tree().change_scene_to_file("res://MainFolder/lose/lose.tscn")
+	get_tree().change_scene_to_file("res://MainFolder/Dialog/jumpscare.tscn")
 
 func _make_random_target() -> void:
 	var rx = randf_range(-roam_radius, roam_radius)
