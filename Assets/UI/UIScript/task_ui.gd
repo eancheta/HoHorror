@@ -1,12 +1,27 @@
-extends CanvasLayer
+extends VBoxContainer
 
-@onready var task_label = $TaskPanel/Panel/TaskLabel
+@onready var title_label = $Label
+@onready var description_label = $Label2
 
 var tasks = [
-	"Find the key",
-	"Enter the basement",
-	"Unlock the metal door",
-	"Escape the building"
+	{
+		"desc": "Find the Room Key"
+	},
+	{
+		"desc": "Open the Room"
+	},
+	{
+		"desc": "Find the Security Room"
+	},
+	{
+		"desc": "Find the Security Room Key"
+	},
+	{
+		"desc": "Find a way to escape the hospital"
+	},
+	{
+		"desc": "Find a Hammer"
+	}
 ]
 
 var current_task_index := 0
@@ -16,9 +31,10 @@ func _ready():
 
 func show_task(index: int):
 	if index < tasks.size():
-		task_label.text = tasks[index]
+		description_label.text = tasks[index]["desc"]
 	else:
-		task_label.text = "All tasks complete ✔"
+		title_label.text = "All tasks complete ✔"
+		description_label.text = "You survived… for now."
 
 func complete_current_task():
 	current_task_index += 1
