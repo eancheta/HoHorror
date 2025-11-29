@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3 uid="uid://dwnj1iwkgjwed"]
+
+[ext_resource type="Script" uid="uid://cqkv1jkhchtb8" path="res://Assets/UI/UIScript/task_ui.gd" id="1_87051"]
+[ext_resource type="FontFile" uid="uid://bdmsxkttyoost" path="res://Assets/font/Jester.ttf" id="1_kxonm"]
+
+[node name="VBoxContainer" type="VBoxContainer"]
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -425.0
+offset_top = 27.0
+offset_right = -25.0
+offset_bottom = 138.0
+grow_horizontal = 0
+theme_override_constants/separation = 2
+alignment = 1
+script = ExtResource("1_87051")
+
+[node name="Label" type="Label" parent="."]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_kxonm")
+theme_override_font_sizes/font_size = 36
+text = "Task"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(200, 2)
+layout_mode = 2
+color = Color(0.5019608, 0, 0, 1)
+
+[node name="Label2" type="Label" parent="."]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84705883, 0.84705883, 0.84705883, 1)
+theme_override_fonts/font = ExtResource("1_kxonm")
+theme_override_font_sizes/font_size = 40
+text = "wewewe"
+autowrap_mode = 3
