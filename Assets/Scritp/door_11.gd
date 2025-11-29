@@ -147,14 +147,6 @@ func open_door() -> void:
 	if tasks_ui and tasks_ui.has_method("complete_current_task"):
 		tasks_ui.complete_current_task()
 
-func close_door() -> void:
-	if anim_player and anim_player.has_animation("open"):
-		anim_player.play_backwards("open")
-
-	opened = false
-
-	if debug:
-		print("[Door] CLOSED")
 		
 func _notify_task_update():
 	# Get the task UI (it must be in group "TasksUI")
