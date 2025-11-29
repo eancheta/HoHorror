@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dwkryroq7d56x"]
+
+[ext_resource type="PackedScene" uid="uid://cj8udbm6xyfv0" path="res://Assets/Props/danger_barrier_proops.glb" id="1_l4trg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l4trg"]
+size = Vector3(2.4467773, 1.1904297, 1.6998901)
+
+[node name="Sketchfab_Scene" instance=ExtResource("1_l4trg")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_model/Danger_Barrier_0223113003_texture_fbx/RootNode/Mesh1/Mesh1_Material_0_001_0" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/Danger_Barrier_0223113003_texture_fbx/RootNode/Mesh1/Mesh1_Material_0_001_0/StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010498047, 0.09521485, 0.07571412)
+shape = SubResource("BoxShape3D_l4trg")
