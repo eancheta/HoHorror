@@ -6,6 +6,7 @@
 
 [sub_resource type="QuadMesh" id="QuadMesh_1h43w"]
 material = SubResource("ShaderMaterial_sky1k")
+size = Vector2(2.5, 2.5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1cm0y"]
 albedo_texture = ExtResource("1_0ooi3")
@@ -22,5 +23,5 @@ surface_material_override/0 = SubResource("StandardMaterial3D_1cm0y")
 [node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.009643555)
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0.009643555)
 shape = SubResource("BoxShape3D_vltkg")
