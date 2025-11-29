@@ -15,6 +15,11 @@ run/main_scene="uid://b1ce8eepo83dj"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
+[display]
+
+window/stretch/mode="viewport"
+window/stretch/aspect="expand"
+
 [input]
 
 Left={
