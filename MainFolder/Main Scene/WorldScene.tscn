@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://vm8fg8wry38n"]
+[gd_scene load_steps=21 format=3 uid="uid://cwgfkrrhfvewo"]
 
 [ext_resource type="PackedScene" uid="uid://cc56tw4kdtyht" path="res://Assets/Scene/hospital_1.tscn" id="1_iiemk"]
 [ext_resource type="PackedScene" uid="uid://bti5myja5fjyi" path="res://Assets/Scene/hospital_2.tscn" id="2_vxbru"]
@@ -6,8 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://cru4ewhsnv64f" path="res://Assets/Scene/hospital_4.tscn" id="4_r3djl"]
 [ext_resource type="PackedScene" uid="uid://xg7r6gvvy40h" path="res://MainFolder/Player/player.tscn" id="5_jpdjk"]
 [ext_resource type="PackedScene" uid="uid://b22tx3yu40k7m" path="res://Items/HammerPickup.tscn" id="6_nw3h1"]
-[ext_resource type="PackedScene" uid="uid://x0kkt6641hqg" path="res://Items/FlashlightPickup.tscn" id="7_6i7it"]
-[ext_resource type="PackedScene" uid="uid://vv4jrb8ne5k6" path="res://Items/KeyPickup.tscn" id="8_y0wcn"]
+[ext_resource type="PackedScene" path="res://Items/FlashlightPickup.tscn" id="7_6i7it"]
+[ext_resource type="PackedScene" path="res://Items/KeyPickup.tscn" id="8_y0wcn"]
 [ext_resource type="PackedScene" uid="uid://dsf8rtx6qctx1" path="res://Items/LockPickPickup.tscn" id="9_tu1se"]
 [ext_resource type="PackedScene" uid="uid://dwnj1iwkgjwed" path="res://Assets/UI/TaskUI.tscn" id="10_bft1n"]
 
@@ -292,9 +292,10 @@ spot_angle = 58.11
 [node name="SpotLight3D6" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.08025113, 0.9967747, 0, -0.9967747, 0.08025113, 60.12087, 3.0219681, -15.747161)
 shadow_enabled = true
-spot_range = 8.117
-spot_attenuation = 1.78
-spot_angle = 58.11
+spot_range = 10.498
+spot_attenuation = 1.16
+spot_angle = 80.38
+spot_angle_attenuation = 0.81225127
 
 [node name="SpotLight3D8" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.08025113, 0.9967747, 0, -0.9967747, 0.08025113, 51.37485, 3.032023, -23.129107)
@@ -683,14 +684,13 @@ transform = Transform3D(-0.011641035, -0.9999322, 0, 0.9999322, -0.011641035, 0,
 [node name="FlashlightPickup" parent="." groups=["pickup"] instance=ExtResource("7_6i7it")]
 transform = Transform3D(0.82909614, 0, -0.55910605, 0, 1, 0, 0.55910605, 0, 0.82909614, 14.3803625, 0.06246382, -11.20571)
 
-[node name="KeyPickup" parent="." node_paths=PackedStringArray("task_ui") groups=["pickup"] instance=ExtResource("8_y0wcn")]
-transform = Transform3D(0.50685924, 0.76190287, -0.40323398, -0.8535597, 0.5089953, -0.11117514, 0.120539516, 0.4005344, 0.9083185, 8.74071, 0.22655322, -13.831068)
-task_ui = NodePath("")
+[node name="KeyPickup" parent="." groups=["pickup"] instance=ExtResource("8_y0wcn")]
+transform = Transform3D(0.50685924, 0.76190287, -0.40323398, -0.8535597, 0.5089953, -0.11117514, 0.120539516, 0.4005344, 0.9083185, 58.35584, 0.089120165, -16.848072)
 
 [node name="LockPickPickup" parent="." groups=["pickup"] instance=ExtResource("9_tu1se")]
 transform = Transform3D(-0.048765406, -0.99352825, -0.102584206, 0.9987976, -0.04902404, 0, -0.0050290925, -0.10246086, 0.99472433, 18.934553, 0.70525163, -9.395665)
 
-[node name="VBoxContainer" parent="." instance=ExtResource("10_bft1n")]
+[node name="VBoxContainer" parent="." groups=["pickup"] instance=ExtResource("10_bft1n")]
 anchors_preset = 1
 offset_left = -428.0
 offset_top = 36.0
