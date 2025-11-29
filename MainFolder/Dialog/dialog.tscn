@@ -1,0 +1,94 @@
+[gd_scene load_steps=9 format=3 uid="uid://dbdll1heh310x"]
+
+[ext_resource type="FontFile" uid="uid://kt1cxiow1gdl" path="res://Assets/font/Hello Sister.otf" id="1_umdnt"]
+
+[sub_resource type="Animation" id="Animation_7tc2r"]
+resource_name = "dialog"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Label:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4, 6, 8, 9.996143),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["Where am I? What is going on?", "What was that? Hello, is anyone there? 
+Can anyone hear me? Hello!
+", "Uhh, why does my head hurt?", "What is wrong with this place? There are no people around me.", "What is that, it is the doctor? What's wrong with him? Why does he look like that?
+gonna escape from here; there is something wrong with this place!!!
+", ""]
+}
+
+[sub_resource type="Animation" id="Animation_umdnt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Label:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Where am I? What is going on?"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ardki"]
+_data = {
+&"RESET": SubResource("Animation_umdnt"),
+&"dialog": SubResource("Animation_7tc2r")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7tc2r"]
+animation = &"dialog"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_umdnt"]
+animation = &"dialog"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_ardki"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_7tc2r")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_umdnt")
+blend_point_1/pos = 1.0
+min_space = 0.0
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_cpe14"]
+graph_offset = Vector2(-51.727295, 87.81818)
+nodes/output/position = Vector2(600, 80)
+nodes/BlendSpace1D/node = SubResource("AnimationNodeBlendSpace1D_ardki")
+nodes/BlendSpace1D/position = Vector2(380, 40)
+node_connections = [&"output", 0, &"BlendSpace1D"]
+
+[node name="Dialog" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_left = 17.0
+offset_top = 522.0
+offset_right = 1127.0
+offset_bottom = 675.0
+theme_override_fonts/font = ExtResource("1_umdnt")
+theme_override_font_sizes/font_size = 38
+text = "Where am I? What is going on?"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ardki")
+}
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeBlendTree_cpe14")
+anim_player = NodePath("../AnimationPlayer")
+parameters/BlendSpace1D/blend_position = 0.0

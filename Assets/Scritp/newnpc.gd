@@ -2,7 +2,7 @@ extends CharacterBody3D
 
 @export var speed: float = 3.0
 @export var chase_speed: float = 6.0
-@export var detection_range: float = 10.0
+@export var detection_range: float = 50.0
 @export var roam_radius: float = 8.0
 @export var acceleration: float = 10.0
 
