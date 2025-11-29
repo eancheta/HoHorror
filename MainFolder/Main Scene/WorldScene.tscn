@@ -1,0 +1,698 @@
+[gd_scene load_steps=21 format=3 uid="uid://vm8fg8wry38n"]
+
+[ext_resource type="PackedScene" uid="uid://cc56tw4kdtyht" path="res://Assets/Scene/hospital_1.tscn" id="1_iiemk"]
+[ext_resource type="PackedScene" uid="uid://bti5myja5fjyi" path="res://Assets/Scene/hospital_2.tscn" id="2_vxbru"]
+[ext_resource type="PackedScene" uid="uid://cajl65iwhfwbu" path="res://Assets/Scene/hospital_3.tscn" id="3_umclf"]
+[ext_resource type="PackedScene" uid="uid://cru4ewhsnv64f" path="res://Assets/Scene/hospital_4.tscn" id="4_r3djl"]
+[ext_resource type="PackedScene" uid="uid://xg7r6gvvy40h" path="res://MainFolder/Player/player.tscn" id="5_jpdjk"]
+[ext_resource type="PackedScene" uid="uid://b22tx3yu40k7m" path="res://Items/HammerPickup.tscn" id="6_nw3h1"]
+[ext_resource type="PackedScene" uid="uid://x0kkt6641hqg" path="res://Items/FlashlightPickup.tscn" id="7_6i7it"]
+[ext_resource type="PackedScene" uid="uid://vv4jrb8ne5k6" path="res://Items/KeyPickup.tscn" id="8_y0wcn"]
+[ext_resource type="PackedScene" uid="uid://dsf8rtx6qctx1" path="res://Items/LockPickPickup.tscn" id="9_tu1se"]
+[ext_resource type="PackedScene" uid="uid://dwnj1iwkgjwed" path="res://Assets/UI/TaskUI.tscn" id="10_bft1n"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0gmgp"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_56fwt"]
+sky_material = SubResource("ProceduralSkyMaterial_0gmgp")
+
+[sub_resource type="Environment" id="Environment_vhrfn"]
+background_mode = 1
+background_color = Color(0.01, 0.01, 0.01, 1)
+sky = SubResource("Sky_56fwt")
+tonemap_mode = 2
+
+[sub_resource type="Animation" id="Animation_r2657"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_d26g8"]
+resource_name = "light_flicker"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.28),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.033853278, 0.033853278, 0.033853274, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qf0me"]
+_data = {
+&"RESET": SubResource("Animation_r2657"),
+&"light_flicker": SubResource("Animation_d26g8")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m7rb1"]
+animation = &"light_flicker"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ffjl7"]
+animation = &"light_flicker"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_qf0me"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_m7rb1")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_ffjl7")
+blend_point_1/pos = 1.0
+min_space = 0.0
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_vgybd"]
+nodes/output/position = Vector2(800, 100)
+nodes/BlendSpace1D/node = SubResource("AnimationNodeBlendSpace1D_qf0me")
+nodes/BlendSpace1D/position = Vector2(460, 40)
+node_connections = [&"output", 0, &"BlendSpace1D"]
+
+[node name="WorldScene" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_vhrfn")
+
+[node name="Hospital_1" parent="." instance=ExtResource("1_iiemk")]
+
+[node name="Hospital_2" parent="." instance=ExtResource("2_vxbru")]
+
+[node name="Hospital_3" parent="." instance=ExtResource("3_umclf")]
+
+[node name="Hospital_4" parent="." instance=ExtResource("4_r3djl")]
+
+[node name="Player" parent="." instance=ExtResource("5_jpdjk")]
+transform = Transform3D(0.9959096, 0, 0.09035452, 0, 1, 0, -0.09035452, 0, 0.9959096, 59.738853, 1.079497, -16.23278)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.5748053, 0.81829023, 0, -0.81829023, -0.5748053, 52.867725, 2.9723043, -14.017918)
+shadow_enabled = true
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.5748053, 0.81829023, 0, -0.81829023, -0.5748053, 48.19659, 2.359602, -17.796703)
+shadow_enabled = true
+spot_angle = 30.15
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.08025113, 0.9967747, 0, -0.9967747, 0.08025113, 55.243717, 2.9958975, -15.9850855)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D54" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.08025113, 0.9967747, 0, -0.9967747, 0.08025113, 52.899994, 11.517337, 3.4704247)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D61" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 52.761734, 10.395684, 40.62975)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D62" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 52.761734, 10.395684, 47.841652)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D63" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 52.72152, 10.395684, 54.237732)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D64" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 52.876637, 10.773357, 59.301575)
+light_color = Color(1, 0.48000002, 0.48000002, 1)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D65" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.4772508, 0.87876713, 0, -0.87876713, -0.4772508, 52.876637, 11.203145, 62.775578)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D70" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.32710248, 0.9449889, 0, -0.9449889, -0.32710248, 52.922, 16.080975, 60.41957)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D71" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 45.90557, 14.97805, 67.60379)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D72" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 45.90557, 14.97805, 73.38172)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D73" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 60.12001, 14.97805, 73.38172)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D74" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 60.12001, 14.97805, 67.55994)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D75" type="SpotLight3D" parent="."]
+transform = Transform3D(0.99159, -0.06872121, -0.10966578, 0.12941866, 0.52653354, 0.8402459, 0, -0.84737223, 0.5309992, 54.39608, 9.714505, 71.60683)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D66" type="SpotLight3D" parent="."]
+transform = Transform3D(0.9231968, 1.679949e-08, -0.38432753, 0.38432753, -4.0354212e-08, 0.9231968, 0, -1, -4.371139e-08, 45.45593, 11.077439, 67.68626)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D67" type="SpotLight3D" parent="."]
+transform = Transform3D(0.92319685, 1.679949e-08, -0.38432756, 0.38432756, -4.0354212e-08, 0.92319685, 0, -1, -4.371139e-08, 45.45593, 11.077439, 72.864845)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D68" type="SpotLight3D" parent="."]
+transform = Transform3D(0.76999015, -2.7890303e-08, 0.63805586, -0.63805586, -3.365733e-08, 0.76999015, -1.6399271e-15, -1, -4.371138e-08, 60.317936, 11.1052265, 72.734116)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D69" type="SpotLight3D" parent="."]
+transform = Transform3D(0.76999015, -2.7890303e-08, 0.63805586, -0.63805586, -3.365733e-08, 0.76999015, -1.6399271e-15, -1, -4.371138e-08, 60.317936, 11.1052265, 67.445564)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D57" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.4549078, 0.8905386, 0, -0.8905386, -0.4549078, 52.642483, 10.9989195, 6.595465)
+light_color = Color(1, 0.47000003, 0.47000003, 1)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D55" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.08025113, 0.9967747, 0, -0.9967747, 0.08025113, 52.918224, 14.004678, 18.997189)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D58" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.08025113, 0.9967747, 0, -0.9967747, 0.08025113, 47.811188, 10.546195, 18.359388)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D59" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.08025113, 0.9967747, 0, -0.9967747, 0.08025113, 57.976032, 10.501678, 25.886385)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D60" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.4129296, 0.91076297, 0, -0.91076297, 0.4129296, 58.76776, 8.985849, 27.40719)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 30.41
+
+[node name="SpotLight3D56" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.08025113, 0.9967747, 0, -0.9967747, 0.08025113, 52.9341, 14.004678, 24.135025)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D4" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.08025113, 0.9967747, 0, -0.9967747, 0.08025113, 52.723423, 2.988944, -19.730299)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D76" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.08025113, 0.9967747, 0, -0.9967747, 0.08025113, 48.072647, 2.988944, -19.759638)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 40.63
+
+[node name="SpotLight3D5" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.08025113, 0.9967747, 0, -0.9967747, 0.08025113, 58.591873, 3.058774, -19.730299)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D6" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.08025113, 0.9967747, 0, -0.9967747, 0.08025113, 60.12087, 3.0219681, -15.747161)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D8" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.08025113, 0.9967747, 0, -0.9967747, 0.08025113, 51.37485, 3.032023, -23.129107)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D10" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 65.79232, 2.1075776, -23.551357)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D11" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 73.0711, 2.1075776, -23.551357)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D12" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 79.208405, 2.1297007, -23.525986)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D33" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 88.821915, 3.1247182, -23.467299)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 82.58
+
+[node name="SpotLight3D13" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 97.48574, 2.9343252, -11.93666)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 87.8
+
+[node name="SpotLight3D17" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 97.501495, 2.9641938, 4.7670803)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 87.8
+
+[node name="SpotLight3D18" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 97.50421, 2.9336097, 21.104378)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 87.8
+
+[node name="SpotLight3D19" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 97.0444, 2.9133313, 29.063362)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 30.13
+
+[node name="SpotLight3D25" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 95.6141, 2.8538013, 42.10168)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.09
+
+[node name="SpotLight3D27" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 91.64571, 2.258799, 41.37019)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.09
+
+[node name="SpotLight3D26" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 98.57067, 2.921575, 50.285152)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 60.4
+
+[node name="SpotLight3D20" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 88.25506, 2.9108934, 28.938395)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 87.8
+
+[node name="SpotLight3D21" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 93.31227, 2.095964, 30.755224)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 87.8
+
+[node name="SpotLight3D28" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 93.27177, 2.0730662, 33.953682)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 87.8
+
+[node name="SpotLight3D30" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 77.170746, 2.9244323, 37.449867)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.0
+
+[node name="SpotLight3D31" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 60.45513, 2.9451408, 37.440533)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D32" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 45.137867, 2.9415948, 37.459583)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D34" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 30.163542, 2.9415948, 37.438705)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D35" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 13.598604, 2.9415948, 37.438705)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D36" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 5.5960135, 2.3243892, 36.346867)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D37" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.9094343, 2.3752573, 36.37564)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D39" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.03211096, 2.9636412, 19.287151)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D41" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.03211096, 2.9636412, 11.930985)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D42" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.03211096, 2.9636412, 3.800024)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D43" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.03211096, 3.6263325, -2.6086714)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D49" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -11.797976, 2.7460966, 1.0177994)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D50" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -6.815581, 2.8244326, -5.9530067)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D44" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -3.9523628, 2.9846113, -9.726965)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D46" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 4.1114044, 2.9846113, -9.759836)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SpotLight3D46"]
+libraries = {
+&"": SubResource("AnimationLibrary_qf0me")
+}
+
+[node name="AnimationTree" type="AnimationTree" parent="SpotLight3D46"]
+tree_root = SubResource("AnimationNodeBlendTree_vgybd")
+anim_player = NodePath("../AnimationPlayer")
+parameters/BlendSpace1D/blend_position = 0.00074626866
+
+[node name="SpotLight3D51" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 10.782262, 2.8046265, -0.3317827)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D52" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 17.46298, 2.8046265, -9.723618)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D53" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 10.454412, 2.8046265, -11.97542)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D47" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 6.6641426, 2.9846113, -17.433975)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D48" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.10380143, 3.085254, -22.50412)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D45" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -6.651624, 2.9846113, -13.207674)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D40" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.03211096, 2.9636412, 27.226257)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D38" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.27930748, 2.5091205, 39.054478)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 80.5
+
+[node name="SpotLight3D22" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.3916306, 0.9201225, 0, -0.9201225, 0.3916306, 93.220024, 2.9201992, 35.256268)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 40.62
+
+[node name="SpotLight3D24" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.3916306, 0.9201225, 0, -0.9201225, 0.3916306, 96.69058, 2.8428617, 38.841026)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 40.62
+
+[node name="SpotLight3D23" type="SpotLight3D" parent="."]
+transform = Transform3D(0.8995273, -0.011138528, 0.43672252, -0.43686453, -0.02293482, 0.89923495, 0, -0.9996749, -0.025496528, 92.779175, 2.9203115, 35.76485)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 40.62
+
+[node name="SpotLight3D29" type="SpotLight3D" parent="."]
+transform = Transform3D(0.9620705, 0.006955475, -0.2727122, 0.2728009, -0.024529453, 0.9617578, 8.377502e-10, -0.9996749, -0.025496524, 82.42531, 2.8793795, 37.646217)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 40.62
+
+[node name="SpotLight3D15" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 115.79037, 2.0838594, -23.53511)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 50.0
+
+[node name="SpotLight3D16" type="SpotLight3D" parent="."]
+transform = Transform3D(0.7449642, 0.55716753, 0.36686903, -0.55357915, 0.20943107, 0.8060329, 0.37226155, -0.8035567, 0.46445495, 141.65358, 2.8939016, -23.70301)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 60.49
+
+[node name="SpotLight3D14" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 102.528114, 3.159404, -23.295397)
+light_color = Color(1, 0.3, 0.3, 1)
+light_indirect_energy = 1.33
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 87.8
+
+[node name="SpotLight3D9" type="SpotLight3D" parent="."]
+transform = Transform3D(0.9422096, -0.026886057, -0.3339435, 0.33502406, 0.07561338, 0.93917066, 0, -0.9967747, 0.08025113, 44.35992, 2.2516983, -22.28358)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="SpotLight3D7" type="SpotLight3D" parent="."]
+transform = Transform3D(0.83823305, 0.043761916, 0.54355335, -0.54531217, 0.06726915, 0.8355295, 0, -0.9967747, 0.08025113, 61.560146, 2.8607216, -23.411118)
+light_color = Color(0.88, 0.3872, 0.3872, 1)
+shadow_enabled = true
+spot_range = 8.117
+spot_attenuation = 1.78
+spot_angle = 58.11
+
+[node name="HammerPickup" parent="." groups=["pickup"] instance=ExtResource("6_nw3h1")]
+transform = Transform3D(-0.011641035, -0.9999322, 0, 0.9999322, -0.011641035, 0, 0, 0, 1, 11.493431, 0.06612992, -12.19463)
+
+[node name="FlashlightPickup" parent="." groups=["pickup"] instance=ExtResource("7_6i7it")]
+transform = Transform3D(0.82909614, 0, -0.55910605, 0, 1, 0, 0.55910605, 0, 0.82909614, 14.3803625, 0.06246382, -11.20571)
+
+[node name="KeyPickup" parent="." node_paths=PackedStringArray("task_ui") groups=["pickup"] instance=ExtResource("8_y0wcn")]
+transform = Transform3D(0.50685924, 0.76190287, -0.40323398, -0.8535597, 0.5089953, -0.11117514, 0.120539516, 0.4005344, 0.9083185, 8.74071, 0.22655322, -13.831068)
+task_ui = NodePath("")
+
+[node name="LockPickPickup" parent="." groups=["pickup"] instance=ExtResource("9_tu1se")]
+transform = Transform3D(-0.048765406, -0.99352825, -0.102584206, 0.9987976, -0.04902404, 0, -0.0050290925, -0.10246086, 0.99472433, 18.934553, 0.70525163, -9.395665)
+
+[node name="VBoxContainer" parent="." instance=ExtResource("10_bft1n")]
+anchors_preset = 1
+offset_left = -428.0
+offset_top = 36.0
+offset_right = -28.0
+offset_bottom = 118.0
