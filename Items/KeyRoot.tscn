@@ -44,6 +44,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_gwkmh")
 
 [node name="KeyRoot" type="Node3D"]
+transform = Transform3D(0.3901273, 0.29380685, -0.8726272, -0.83600414, 0.5101996, -0.20197389, 0.3858728, 0.8083154, 0.44466653, 0, 0, 0)
 
 [node name="Object_2" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.0005672847, 0, 0, 0, 0.0005652588, 0, 0, 0, 0.001, 0, 0.19172001, 0)

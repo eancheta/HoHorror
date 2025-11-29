@@ -113,6 +113,7 @@ nodes/output/position = Vector2(680, 80)
 nodes/BlendSpace1D/node = SubResource("AnimationNodeBlendSpace1D_ghxy5")
 nodes/BlendSpace1D/position = Vector2(440, 40)
 node_connections = [&"output", 0, &"BlendSpace1D"]
+[gd_scene load_steps=0 format=3 uid="uid://bw225ygwqe1ky"]
 
 [node name="EndStory" type="Control"]
 layout_mode = 3
