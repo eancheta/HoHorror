@@ -9,6 +9,7 @@
 script = ExtResource("1_e3m0a")
 
 [node name="KeyRoot" parent="." instance=ExtResource("2_vtasq")]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Area3D" type="Area3D" parent="."]
 
