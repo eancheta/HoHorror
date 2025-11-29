@@ -1,8 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://dabgawpkglo5d"]
+[gd_scene load_steps=4 format=3 uid="uid://dabgawpkglo5d"]
 
 [ext_resource type="PackedScene" uid="uid://dfr0706msol4p" path="res://TestingFiles/world.tscn" id="1_8dwba"]
-[ext_resource type="Script" uid="uid://dgssfmcait06c" path="res://chaser.gd" id="2_gtt37"]
-[ext_resource type="PackedScene" uid="uid://8pcodoextxve" path="res://MainFolder/NPC/doctor.tscn" id="2_w2ug6"]
+[ext_resource type="PackedScene" uid="uid://xg7r6gvvy40h" path="res://MainFolder/Player/player.tscn" id="2_w2ug6"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_iuq0u"]
 
@@ -21,14 +20,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011, 0, 0.017)
 [node name="Hospital_3" parent="." index="4"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009, 0, -0.071)
 
-[node name="Player" parent="." index="6"]
-transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 52.116497, 9.511684, 4.303501)
-
-[node name="Chaser" type="CharacterBody3D" parent="." index="8"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.56324, 1.1346512, 0.017430305)
-script = ExtResource("2_gtt37")
-
-[node name="DOCTOR" parent="Chaser" index="0" instance=ExtResource("2_w2ug6")]
-transform = Transform3D(-0.011891039, 0, -0.0016134366, 0, 0.012000002, 0, 0.0016134366, 0, -0.011891039, 12.354565, 6.5100584, 10.439319)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Chaser" index="1"]
+[node name="Player" parent="." index="6" instance=ExtResource("2_w2ug6")]
+transform = Transform3D(-0.99942625, 0, -0.033870265, 0, 1, 0, 0.033870265, 0, -0.99942625, 53.72835, 1.1685793, -19.89087)

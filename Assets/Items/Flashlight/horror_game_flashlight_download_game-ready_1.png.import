@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clx57pmjunyh1"
+uid="uid://djmbrmitol83q"
 path.s3tc="res://.godot/imported/horror_game_flashlight_download_game-ready_1.png-65f590ae56f53da6d181366488065788.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
@@ -26,8 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=8
-roughness/src_normal="res://Assets/Items/Flashlight/horror_game_flashlight_download_game-ready_3.png"
+roughness/mode=0
+roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2
