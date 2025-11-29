@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bnrliih3pt264"]
+[gd_scene load_steps=16 format=3 uid="uid://bnrliih3pt264"]
 
 [ext_resource type="PackedScene" uid="uid://cc56tw4kdtyht" path="res://Assets/Scene/hospital_1.tscn" id="1_d26g8"]
 [ext_resource type="PackedScene" uid="uid://bti5myja5fjyi" path="res://Assets/Scene/hospital_2.tscn" id="2_r2657"]
@@ -15,8 +15,65 @@ sky_material = SubResource("ProceduralSkyMaterial_ltmav")
 
 [sub_resource type="Environment" id="Environment_h71jn"]
 background_mode = 1
+background_color = Color(0.01, 0.01, 0.01, 1)
 sky = SubResource("Sky_56fwt")
 tonemap_mode = 2
+
+[sub_resource type="Animation" id="Animation_d26g8"]
+resource_name = "light_flicker"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.28),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.033853278, 0.033853278, 0.033853274, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_r2657"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qf0me"]
+_data = {
+&"RESET": SubResource("Animation_r2657"),
+&"light_flicker": SubResource("Animation_d26g8")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d26g8"]
+animation = &"light_flicker"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_r2657"]
+animation = &"light_flicker"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_qf0me"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_d26g8")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_r2657")
+blend_point_1/pos = 1.0
+min_space = 0.0
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_rvunx"]
+nodes/output/position = Vector2(800, 100)
+nodes/BlendSpace1D/node = SubResource("AnimationNodeBlendSpace1D_qf0me")
+nodes/BlendSpace1D/position = Vector2(460, 40)
+node_connections = [&"output", 0, &"BlendSpace1D"]
 
 [node name="World" type="Node3D"]
 
@@ -32,7 +89,7 @@ environment = SubResource("Environment_h71jn")
 [node name="Hospital_4" parent="." instance=ExtResource("4_rvunx")]
 
 [node name="Player" parent="." instance=ExtResource("5_7v3km")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.687553, 1.0567024, -12.012333)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0781455, 1.0567024, -12.012333)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -0.5748053, 0.81829023, 0, -0.81829023, -0.5748053, 52.867725, 2.9723043, -14.017918)
@@ -468,6 +525,16 @@ shadow_enabled = true
 spot_range = 8.117
 spot_attenuation = 1.78
 spot_angle = 80.5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SpotLight3D46"]
+libraries = {
+&"": SubResource("AnimationLibrary_qf0me")
+}
+
+[node name="AnimationTree" type="AnimationTree" parent="SpotLight3D46"]
+tree_root = SubResource("AnimationNodeBlendTree_rvunx")
+anim_player = NodePath("../AnimationPlayer")
+parameters/BlendSpace1D/blend_position = 0.00074626866
 
 [node name="SpotLight3D51" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 10.782262, 2.8046265, -0.3317827)
