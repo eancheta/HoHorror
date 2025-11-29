@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bw225ygwqe1ky"]
+[gd_scene load_steps=0 format=3 uid="uid://bw225ygwqe1ky"]
 
 [node name="EndStory" type="Control"]
 layout_mode = 3

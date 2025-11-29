@@ -291,7 +291,6 @@ _data = {
 
 [node name="Area3D" parent="Hospital_1/Sketchfab_model/MemoryZone01_fbx/RootNode/MZ1" index="155" node_paths=PackedStringArray("task_ui")]
 task_ui = NodePath("../../../../../../VBoxContainer")
-task_index = 3
 
 [node name="door9" parent="Hospital_2/Sketchfab_model/MemoryZone02_fbx/RootNode/MZ2" index="53"]
 script = ExtResource("2_2hnls")
@@ -377,7 +376,7 @@ libraries = {
 }
 
 [node name="door3" parent="Hospital_2/Sketchfab_model/MemoryZone02_fbx/RootNode/MZ2" index="108"]
-transform = Transform3D(-0.027084172, 0.9996328, -3.3233594e-16, -0.9996328, -0.027084172, 7.386534e-16, 7.293811e-16, 3.5221973e-16, 1, 12685.069, 2389.299, -2.948355)
+transform = Transform3D(-0.027084168, 0.99963266, -3.3233594e-16, -0.99963266, -0.027084168, 7.386534e-16, 7.2938097e-16, 3.522197e-16, 1, 12685.069, 2389.299, -2.948355)
 script = ExtResource("7_f4fv4")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Hospital_2/Sketchfab_model/MemoryZone02_fbx/RootNode/MZ2/door3/door3_91_m_0" index="0"]
@@ -403,8 +402,10 @@ spot_angle = 71.1
 [node name="SpotLight3D9" parent="." index="80"]
 spot_angle = 80.38
 
-[node name="HammerPickup" parent="." index="82" groups=["pickup"] instance=ExtResource("2_qp3np")]
+[node name="HammerPickup" parent="." index="82" node_paths=PackedStringArray("task_ui") groups=["pickup"] instance=ExtResource("2_qp3np")]
 transform = Transform3D(-0.011641035, -0.9999322, 0, 0.9999322, -0.011641035, 0, 0, 0, 1, 11.493431, 0.06612992, -12.19463)
+task_ui = NodePath("../VBoxContainer")
+task_index = 4
 
 [node name="FlashlightPickup" parent="." index="83" groups=["pickup"] instance=ExtResource("3_2ex41")]
 transform = Transform3D(0.82909614, 0, -0.55910605, 0, 1, 0, 0.55910605, 0, 0.82909614, 14.3803625, 0.06246382, -11.20571)

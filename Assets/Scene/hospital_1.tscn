@@ -921,7 +921,7 @@ skeleton = NodePath("")
 [node name="Area3D" type="Area3D" parent="Sketchfab_model/MemoryZone01_fbx/RootNode/MZ1" index="155"]
 transform = Transform3D(0.9538847, -0.3001731, 1.3330364e-16, 0.3001731, 0.9538847, 2.0479298e-17, -1.3330364e-16, 2.0479298e-17, 1, -942.6454, 1190.6782, -5.2876735e-13)
 script = ExtResource("7_rw351")
-task_index = 4
+task_index = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/MemoryZone01_fbx/RootNode/MZ1/Area3D" index="0"]
 transform = Transform3D(0.9995803, -0.028968424, 1.2864551e-17, 0.028968424, 0.9995803, 1.8626784e-19, -1.2864564e-17, 1.8637372e-19, 1, -526.5509, 308.28198, 158.68127)
