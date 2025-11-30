@@ -5,7 +5,7 @@ extends CharacterBody3D
 # ================================
 const SPEED = 4.0
 const SPRINT_SPEED = 7.0
-const SPRINT_DURATION = 40.0
+const SPRINT_DURATION = 5.0
 const SPRINT_RECOVERY_RATE = 3.0
 const SLOWDOWN_SPEED = 2.0
 const GRAVITY = 9.8
@@ -36,13 +36,11 @@ var footstep_timer := 0.0
 const WALK_STEP_RATE := 0.5
 const SPRINT_STEP_RATE := 0.3
 
-
 # ================================
-# READY
+# --- READY ---
 # ================================
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
 
 # ================================
 # --- INPUT ---
@@ -51,19 +49,18 @@ func _input(event):
 	if event is InputEventMouseMotion:
 		mouse_delta = event.relative
 
-
 # ================================
-# --- MOVEMENT ---
+# --- PHYSICS PROCESS ---
 # ================================
 func _physics_process(delta):
-	# Mouse look
+	# --- MOUSE LOOK ---
 	if mouse_delta != Vector2.ZERO:
 		rotate_y(deg_to_rad(-mouse_delta.x * sensitivity))
 		x_rotation = clamp(x_rotation - mouse_delta.y * sensitivity, -90, 90)
 		head.rotation_degrees.x = x_rotation
 		mouse_delta = Vector2.ZERO
 
-	# Movement
+	# --- MOVEMENT INPUT ---
 	var input_dir = Input.get_vector("Left", "Right", "Forward", "Backward")
 	var direction = Vector3.ZERO
 
@@ -77,7 +74,7 @@ func _physics_process(delta):
 
 	direction = (right * input_dir.x + forward * -input_dir.y).normalized()
 
-	# Sprint system
+	# --- SPRINT SYSTEM ---
 	var is_sprinting = Input.is_action_pressed("Sprint") and sprint_timer > 0 and not is_exhausted
 
 	if is_sprinting:
@@ -90,25 +87,24 @@ func _physics_process(delta):
 	if sprint_timer <= 0 and not is_exhausted:
 		is_exhausted = true
 		exhaust_timer = SPRINT_DURATION
-		
-		# Play exhaustion sound once
-		exhaust_sound.play()
+		if not exhaust_sound.playing:
+			exhaust_sound.play()
 
 	if is_exhausted:
 		exhaust_timer -= delta
 		if exhaust_timer <= 0:
 			is_exhausted = false
-
-			# Stop exhaustion sound when recovered
 			if exhaust_sound.playing:
 				exhaust_sound.stop()
 
+	# --- CALCULATE SPEED ---
 	var current_speed = SPEED
 	if is_sprinting:
 		current_speed = SPRINT_SPEED
 	elif is_exhausted:
 		current_speed = SLOWDOWN_SPEED
 
+	# --- MOVE CHARACTER ---
 	if direction != Vector3.ZERO:
 		velocity.x = direction.x * current_speed
 		velocity.z = direction.z * current_speed
@@ -121,34 +117,32 @@ func _physics_process(delta):
 
 	move_and_slide()
 
+	# --- FOOTSTEP AUDIO ---
+	_play_footstep_sounds(is_sprinting, direction, delta)
 
-	# ================================
-	# --- FOOTSTEP AUDIO SYSTEM ---
-	# ================================
+# ================================
+# --- FOOTSTEP AUDIO FUNCTION ---
+# ================================
+func _play_footstep_sounds(is_sprinting: bool, direction: Vector3, delta: float):
 	var is_moving = direction != Vector3.ZERO
 	footstep_timer -= delta
 
 	if is_on_floor() and is_moving:
-		# Sprint footsteps
 		if is_sprinting:
-			if footstep_timer <= 0:
+			if not sprint_sound.playing:
 				sprint_sound.play()
-				footstep_timer = SPRINT_STEP_RATE
-
-		# Normal walking footsteps
-		elif not is_exhausted:
-			if footstep_timer <= 0:
+			if walk_sound.playing:
+				walk_sound.stop()
+			footstep_timer = SPRINT_STEP_RATE
+		else:
+			if not walk_sound.playing:
 				walk_sound.play()
-				footstep_timer = WALK_STEP_RATE
-
+			if sprint_sound.playing:
+				sprint_sound.stop()
+			footstep_timer = WALK_STEP_RATE
 	else:
-		# Reset when not moving
-		footstep_timer = 0
-
-		# Stop walking sound
 		if walk_sound.playing:
 			walk_sound.stop()
-
-		# Stop sprinting sound
 		if sprint_sound.playing:
 			sprint_sound.stop()
+		footstep_timer = 0

@@ -62,8 +62,8 @@ stream = ExtResource("4_bnw5b")
 
 [node name="SprintPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("5_88em0")
-parameters/looping = true
+parameters/looping = false
 
 [node name="ExhaustPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_wgjgr")
-parameters/looping = true
+parameters/looping = false
