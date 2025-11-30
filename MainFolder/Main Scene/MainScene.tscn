@@ -3,9 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://bnrliih3pt264" path="res://Assets/Scene/world.tscn" id="1_iaw62"]
 [ext_resource type="Script" uid="uid://edqpr15yay1l" path="res://Assets/UI/UIScript/PlankScript.gd" id="2_0mvf2"]
 [ext_resource type="Script" uid="uid://bt713qnnsr8qi" path="res://Assets/Scritp/door_9.gd" id="2_2hnls"]
-[ext_resource type="Script" path="res://Assets/Scritp/door_7.gd" id="2_lws3u"]
+[ext_resource type="Script" uid="uid://cuxk4ixsbcaki" path="res://Assets/Scritp/door_7.gd" id="2_lws3u"]
 [ext_resource type="PackedScene" uid="uid://b22tx3yu40k7m" path="res://Items/HammerPickup.tscn" id="2_qp3np"]
-[ext_resource type="PackedScene" uid="uid://x0kkt6641hqg" path="res://Items/FlashlightPickup.tscn" id="3_2ex41"]
+[ext_resource type="PackedScene" path="res://Items/FlashlightPickup.tscn" id="3_2ex41"]
 [ext_resource type="Script" uid="uid://cx07fqk7jglcw" path="res://Assets/Scritp/door_8.gd" id="3_5wpfv"]
 [ext_resource type="Script" uid="uid://bhlpl46fhogw5" path="res://Assets/Scritp/door_6.gd" id="4_rfdlo"]
 [ext_resource type="PackedScene" uid="uid://vv4jrb8ne5k6" path="res://Items/KeyPickup.tscn" id="4_xdq8p"]
@@ -422,7 +422,7 @@ libraries = {
 }
 
 [node name="door3" parent="Hospital_2/Sketchfab_model/MemoryZone02_fbx/RootNode/MZ2" index="108"]
-transform = Transform3D(-0.027084155, 0.9996322, -3.3233594e-16, -0.9996322, -0.027084155, 7.386534e-16, 7.2938065e-16, 3.5221951e-16, 1, 12685.069, 2389.299, -2.948355)
+transform = Transform3D(-0.027084153, 0.9996321, -3.3233594e-16, -0.9996321, -0.027084153, 7.386534e-16, 7.293806e-16, 3.5221951e-16, 1, 12685.069, 2389.299, -2.948355)
 script = ExtResource("7_f4fv4")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Hospital_2/Sketchfab_model/MemoryZone02_fbx/RootNode/MZ2/door3/door3_91_m_0" index="0"]
