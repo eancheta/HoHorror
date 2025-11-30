@@ -1,8 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://xg7r6gvvy40h"]
+[gd_scene load_steps=10 format=3 uid="uid://xg7r6gvvy40h"]
 
 [ext_resource type="Script" uid="uid://xeahywavdsu4" path="res://MainFolder/Player/player.gd" id="1_l8h54"]
 [ext_resource type="Script" uid="uid://1t7g6s78j82y" path="res://MainFolder/Player/Head.gd" id="2_4ntmi"]
 [ext_resource type="PackedScene" uid="uid://dbdll1heh310x" path="res://MainFolder/Dialog/dialog.tscn" id="3_swujg"]
+[ext_resource type="AudioStream" uid="uid://bdnkjstgppxkd" path="res://Assets/SoundTrack/Walking.mp3" id="4_bnw5b"]
+[ext_resource type="AudioStream" uid="uid://dkswg8qjtrtb6" path="res://Assets/SoundTrack/Running.mp3" id="5_88em0"]
+[ext_resource type="AudioStream" uid="uid://bl8yrxxgiac88" path="res://Assets/SoundTrack/Out_of_breath.mp3" id="6_wgjgr"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hvfyp"]
 radius = 0.4
@@ -53,3 +56,14 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("CompressedTexture2D_cnm4t")
 stretch_mode = 3
+
+[node name="WalkPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_bnw5b")
+
+[node name="SprintPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_88em0")
+parameters/looping = true
+
+[node name="ExhaustPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_wgjgr")
+parameters/looping = true

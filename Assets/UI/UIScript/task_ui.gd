@@ -14,7 +14,7 @@ var tasks = [
 		"desc": "Find the Security Room"
 	},
 	{
-		"desc": "Use the map to find the exit"
+		"desc": "Use the map to get a clue about the exit."
 	},
 	{
 		"desc": "Find the Hammer"

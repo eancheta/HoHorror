@@ -11,10 +11,10 @@
 [node name="World" instance=ExtResource("1_7cs14")]
 
 [node name="Area3D" parent="Hospital_2/Sketchfab_model/MemoryZone02_fbx/RootNode/MZ2" index="135"]
-teleport_position = Vector3(14.648, 20.434, -113.33)
+teleport_position = Vector3(14.648, 21.704, -113.33)
 
 [node name="Marker3D" type="Marker3D" parent="." index="5"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.648163, 20.43377, -113.32983)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.795023, 21.703802, -113.32983)
 
 [node name="Sewers" parent="." index="6" instance=ExtResource("2_lxep3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.378363, -119.704895)
