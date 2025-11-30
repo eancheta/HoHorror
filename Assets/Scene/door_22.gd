@@ -159,6 +159,7 @@ func open_door() -> void:
 	else:
 		print("[Door] No 'open' animation found.")
 
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	# --- SAFE SCENE TREE REFERENCE ---
 	var tree := get_tree()
 	if tree == null:

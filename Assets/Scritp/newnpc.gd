@@ -128,6 +128,9 @@ func _on_touch_body_entered(body: Node) -> void:
 func _trigger_player_touch() -> void:
 	if touch_area:
 		touch_area.monitoring = false
+	
+	# UNLOCK and SHOW the cursor
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().change_scene_to_file("res://MainFolder/Dialog/jumpscare.tscn")
 
 func _make_random_target() -> void:
