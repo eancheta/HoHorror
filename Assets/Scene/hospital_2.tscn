@@ -1,4 +1,4 @@
-[gd_scene load_steps=79 format=4 uid="uid://bti5myja5fjyi"]
+[gd_scene load_steps=81 format=4 uid="uid://bti5myja5fjyi"]
 
 [ext_resource type="PackedScene" uid="uid://ljbwn0kgh8f6" path="res://Assets/Map/the_hospital_2_of_4.glb" id="1_qvaih"]
 [ext_resource type="Script" uid="uid://u608rbvn7x06" path="res://Assets/Scritp/door_10.gd" id="2_xlcnc"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://byfg8pef2gj5" path="res://Assets/Props/Floating Computer/retro_cyberpunk_computer_screens.glb" id="6_utcsu"]
 [ext_resource type="PackedScene" uid="uid://erh2vc7v4pp4" path="res://Assets/Props/Map/Maps.tscn" id="6_xmfg7"]
 [ext_resource type="PackedScene" uid="uid://d10sl8fumnorw" path="res://Assets/Props/Radio/radio.glb" id="7_gdmxd"]
+[ext_resource type="Script" uid="uid://ca3qmhqjtk4vw" path="res://Assets/Scene/SewerTeleport.gd" id="7_sg7jq"]
 [ext_resource type="PackedScene" uid="uid://bt8dg1lriyf5l" path="res://Assets/Props/Blood 1/blood_spattered.glb" id="8_sg7jq"]
 [ext_resource type="PackedScene" uid="uid://dr4nflsgvlr2" path="res://Assets/Props/Computer/computer_sgd_116_-_logan_thomas.glb" id="10_hwhf6"]
 
@@ -331,6 +332,9 @@ _data = {
 &"RESET": SubResource("Animation_pn83x"),
 &"open": SubResource("Animation_igkq4")
 }
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_utcsu"]
+size = Vector3(503.32922, 459.63904, 93.667)
 
 [node name="Sketchfab_Scene" instance=ExtResource("1_qvaih")]
 
@@ -667,6 +671,9 @@ shape = SubResource("ConcavePolygonShape3D_khab0")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/MemoryZone02_fbx/RootNode/MZ2/bucket1/bucket1_53_m_0/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_idbtm")
 
+[node name="chair1" parent="Sketchfab_model/MemoryZone02_fbx/RootNode/MZ2" index="126"]
+visible = false
+
 [node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_model/MemoryZone02_fbx/RootNode/MZ2/desk1/desk1_67_m_0" index="0"]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/MemoryZone02_fbx/RootNode/MZ2/desk1/desk1_67_m_0/StaticBody3D" index="0"]
@@ -698,6 +705,15 @@ libraries = {
 [node name="Sketchfab_Scene" parent="Sketchfab_model/MemoryZone02_fbx/RootNode/MZ2" index="134" instance=ExtResource("6_utcsu")]
 transform = Transform3D(-16.832735, -8.0796207e-07, -18.48402, -18.48402, 7.357821e-07, 16.832735, 8.208554e-15, 25, -1.0927846e-06, 4226.429, 2293.863, 174.8277)
 
+[node name="Area3D" type="Area3D" parent="Sketchfab_model/MemoryZone02_fbx/RootNode/MZ2" index="135"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14183.551, 2299.467, -1.0211685e-12)
+script = ExtResource("7_sg7jq")
+teleport_position = Vector3(14.348, 20.721, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/MemoryZone02_fbx/RootNode/MZ2/Area3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.922852, 66.8396, 5.9100256)
+shape = SubResource("BoxShape3D_utcsu")
+
 [node name="Sketchfab_Scene" parent="Sketchfab_model/MemoryZone02_fbx/RootNode" index="1" instance=ExtResource("7_gdmxd")]
 transform = Transform3D(-0.04999615, 0, -0.0006204521, 1.3776804e-19, 0.05, -1.1101375e-17, 0.0006204521, -1.110223e-17, -0.04999615, 44.689453, 0.451519, -21.64925)
 
@@ -709,3 +725,5 @@ transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0,
 
 [node name="Sketchfab_Scene" parent="." index="2" instance=ExtResource("10_hwhf6")]
 transform = Transform3D(0.026613148, 0, 0.9996458, 0, 1, 0, -0.9996458, 0, 0.026613148, 42.02324, 0.002773236, -21.269592)
+
+[connection signal="body_entered" from="Sketchfab_model/MemoryZone02_fbx/RootNode/MZ2/Area3D" to="Sketchfab_model/MemoryZone02_fbx/RootNode/MZ2/Area3D" method="_on_body_entered"]
