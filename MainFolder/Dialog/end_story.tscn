@@ -1,19 +1,163 @@
-[gd_scene load_steps=0 format=3 uid="uid://bw225ygwqe1ky"]
+[gd_scene load_steps=15 format=3 uid="uid://bw225ygwqe1ky"]
+
+[ext_resource type="Texture2D" uid="uid://cb141y6qouh3w" path="res://Assets/Images/Slideshow eme lang.png" id="1_437ew"]
+[ext_resource type="FontFile" uid="uid://c81kjfkjsccp8" path="res://Assets/font/SCARYNIZO.otf" id="2_0yfqj"]
+[ext_resource type="Texture2D" uid="uid://e0rvuj88nvj1" path="res://Assets/Images/02.png" id="3_0yfqj"]
+[ext_resource type="Texture2D" uid="uid://q6rwu0r70rg4" path="res://Assets/Images/03.png" id="4_ghxy5"]
+[ext_resource type="Texture2D" uid="uid://dex1tqc24xa42" path="res://Assets/Images/06.png" id="5_usmeo"]
+[ext_resource type="Texture2D" uid="uid://etacnnmvq1is" path="res://Assets/Images/04.png" id="6_tlncm"]
+[ext_resource type="Texture2D" uid="uid://ehse7tdcmmsr" path="res://Assets/Images/05.png" id="7_13lt5"]
+
+[sub_resource type="Animation" id="Animation_ghxy5"]
+resource_name = "End Story"
+length = 45.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel/TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 25, 30, 35, 40),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_437ew"), ExtResource("3_0yfqj"), ExtResource("1_437ew"), ExtResource("3_0yfqj"), ExtResource("1_437ew"), ExtResource("3_0yfqj"), ExtResource("1_437ew"), ExtResource("3_0yfqj"), ExtResource("1_437ew"), ExtResource("3_0yfqj"), ExtResource("4_ghxy5"), ExtResource("5_usmeo"), ExtResource("6_tlncm"), ExtResource("7_13lt5"), ExtResource("4_ghxy5"), ExtResource("3_0yfqj")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5, 10, 15, 20, 25, 30, 35, 40),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["The hospital room was never dark or hostile. It was a normal, well-lit environment with clean walls, bright lights, and medical equipment arranged in an orderly way. 
+", "Nothing in the room was meant to frighten him. His mind changed its appearance because of his condition.", "The doctors and nurses had been trying to help him since the beginning. They monitored his state, spoke to him gently, and", "medication required to stabilize his thoughts. There was never any intent to harm him.", "When he panicked and ran, the staff chased him only to keep him safe. He sprinted through the hallways, confused and terrified, but the hospital remained calm and bright. ", "Security cameras recorded every moment. On the monitors, he was alone in the halls, talking to himself, running from shadows that only he could see.", "The syringe the doctor carried contained a calming medication. It was harmless. It was essential for stopping his hallucinations and preventing him from hurting himself during the episode.", "At the peak of his fear, he forced his way out of his room. He believed he was escaping a dark, dangerous place, but in reality he broke out because his panic overwhelmed him.", "The staff reached him as quickly as they could, guided him back, and worked to bring him out of the imagined world inside his mind."]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:theme_override_colors/font_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(-0.008333334, 1, 2, 3, 4, 5, 5.9666667, 6.975, 7.9750004, 8.975),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(0.81960785, 0, 0, 1), Color(0, 0, 0, 1), Color(0.81960785, 0, 0, 1), Color(0, 0, 0, 1), Color(0.81960785, 0, 0, 1), Color(0, 0, 0, 1), Color(0.81960785, 0, 0, 1), Color(0, 0, 0, 1), Color(0.81960785, 0, 0, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_437ew"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel/TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_437ew")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["The hospital room was never dark or hostile. It was a normal, well-lit environment with clean walls, bright lights, and medical equipment arranged in an orderly way. 
+"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:theme_override_colors/font_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.81960785, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_usmeo"]
+_data = {
+&"End Story": SubResource("Animation_ghxy5"),
+&"RESET": SubResource("Animation_437ew")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_437ew"]
+animation = &"End Story"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0yfqj"]
+animation = &"End Story"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_ghxy5"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_437ew")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_0yfqj")
+blend_point_1/pos = 1.0
+min_space = 0.0
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_usmeo"]
+nodes/output/position = Vector2(680, 80)
+nodes/BlendSpace1D/node = SubResource("AnimationNodeBlendSpace1D_ghxy5")
+nodes/BlendSpace1D/position = Vector2(440, 40)
+node_connections = [&"output", 0, &"BlendSpace1D"]
 
 [node name="EndStory" type="Control"]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_right = 1.342
+anchor_bottom = 1.406
+offset_right = -504.984
+offset_bottom = -455.088
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="."]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="Panel" type="Panel" parent="."]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="Panel"]
+layout_mode = 0
+offset_right = 1154.0
+offset_bottom = 646.0
+texture = ExtResource("1_437ew")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.102
+anchor_bottom = 1.409
+offset_left = 214.0
+offset_top = 352.0
+offset_right = -179.182
+offset_bottom = -85.50403
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.81960785, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_0yfqj")
+theme_override_font_sizes/font_size = 36
+text = "The hospital room was never dark or hostile. It was a normal, well-lit environment with clean walls, bright lights, and medical equipment arranged in an orderly way. 
+"
+autowrap_mode = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_usmeo")
+}
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeBlendTree_usmeo")
+anim_player = NodePath("../AnimationPlayer")
+parameters/BlendSpace1D/blend_position = 0.0
