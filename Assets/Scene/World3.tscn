@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://c24ilk4c2ylef"]
+
+[ext_resource type="PackedScene" uid="uid://yn5vqukpqa2v" path="res://Assets/Scene/World2.tscn" id="1_1iavm"]
+
+[node name="World3" type="Node3D"]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+
+[node name="World" parent="NavigationRegion3D" instance=ExtResource("1_1iavm")]
+
+[editable path="NavigationRegion3D/World"]
+[editable path="NavigationRegion3D/World/Hospital_2"]
