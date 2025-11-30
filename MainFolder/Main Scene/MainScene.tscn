@@ -338,10 +338,6 @@ collision_mask = 2
 [node name="CollisionShape3D" parent="Hospital_1/Sketchfab_model/MemoryZone01_fbx/RootNode/MZ1/plank_04/PlankStaticBody1" index="0"]
 transform = Transform3D(1, 0, -2.1457672e-06, 0, 1.0000005, 0, -7.450581e-09, 4.656613e-09, 0.9999993, -0.26389313, -4.121277, 0.10223961)
 
-[node name="SpotLight3D77" type="SpotLight3D" parent="Hospital_1/Sketchfab_model/MemoryZone01_fbx/RootNode/MZ1" index="157"]
-transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, -1006.02924, 1193.7595, 293.90558)
-light_color = Color(1, 0, 0, 1)
-
 [node name="door9" parent="Hospital_2/Sketchfab_model/MemoryZone02_fbx/RootNode/MZ2" index="53"]
 script = ExtResource("2_2hnls")
 
@@ -476,6 +472,12 @@ offset_bottom = 118.0
 [node name="SpotLight3D77" type="SpotLight3D" parent="." index="87"]
 transform = Transform3D(0.93997884, -0.3412328, -1.491576e-08, 0, -4.371139e-08, 1, -0.3412328, -0.93997884, -4.108778e-08, -18.128792, 2.9427, -9.269756)
 light_color = Color(1, 0, 0, 1)
+spot_angle = 55.0
+
+[node name="SpotLight3D78" type="SpotLight3D" parent="." index="88"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -9.970223, 2.9897351, -11.979166)
+light_color = Color(1, 0, 0, 1)
+spot_angle = 55.0
 
 [editable path="Hospital_1"]
 [editable path="Hospital_2"]
