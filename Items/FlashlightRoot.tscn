@@ -106,4 +106,4 @@ transform = Transform3D(-0.00069813326, 0, -0.99999976, 0, 1, 0, 0.99999976, 0, 
 visible = false
 light_energy = 0.5
 spot_range = 10.0
-spot_angle = 20.0
+spot_angle = 30.0

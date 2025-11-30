@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://xg7r6gvvy40h"]
+[gd_scene load_steps=7 format=3 uid="uid://xg7r6gvvy40h"]
 
 [ext_resource type="Script" uid="uid://xeahywavdsu4" path="res://MainFolder/Player/player.gd" id="1_l8h54"]
 [ext_resource type="Script" uid="uid://1t7g6s78j82y" path="res://MainFolder/Player/Head.gd" id="2_4ntmi"]
+[ext_resource type="PackedScene" uid="uid://dbdll1heh310x" path="res://MainFolder/Dialog/dialog.tscn" id="3_swujg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hvfyp"]
 radius = 0.4
@@ -33,6 +34,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.2, -0.5)
 [node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D"]
 transform = Transform3D(1, 0, 0, 0, 0.014956946, -0.9998881, 0, 0.9998881, 0.014956946, 0, -0.17959917, -0.3587796)
 collide_with_areas = true
+
+[node name="Dialog" parent="Head/Camera3D" instance=ExtResource("3_swujg")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

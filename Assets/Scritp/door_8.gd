@@ -1,7 +1,6 @@
 extends Node3D
 
-# --- CONFIG ---
-var open_duration: float = 10.0       # Seconds the door stays open
+# --- CONFIG ---      # Seconds the door stays open
 var open_distance: float = 3.0        # Distance within which player can open
 
 # --- STATE ---
@@ -10,7 +9,8 @@ var opened = false
 # --- EXPORTS ---
 @export var door_hint: Label          # Optional: assign a Label to show hints
 @export var player: Node3D            # Optional: assign your player node
-@export var debug: bool = true        # Enable debug prints
+@export var debug: bool = true   
+@export var tasks_ui: VBoxContainer = null     # Enable debug prints
 
 @onready var anim_player = $AnimationPlayer
 
@@ -70,12 +70,14 @@ func open_door() -> void:
 		anim_player.play("open")
 	if debug:
 		print("[Door] Door opened.")
-	await get_tree().create_timer(open_duration).timeout
-	close_door()
-
-func close_door() -> void:
-	if anim_player and anim_player.has_animation("open"):
-		anim_player.play_backwards("open")
-	if debug:
-		print("[Door] Door closed.")
-	opened = false
+		
+			# 🔥 ADVANCE TASK
+	if tasks_ui and tasks_ui.has_method("complete_current_task"):
+		tasks_ui.complete_current_task()
+		
+func _notify_task_update():
+	# Get the task UI (it must be in group "TasksUI")
+	var tasks_ui_list = get_tree().get_nodes_in_group("TasksUI")
+	if tasks_ui_list.size() > 0:
+		var tasks_ui = tasks_ui_list[0]
+		tasks_ui.complete_current_task()

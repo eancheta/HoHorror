@@ -14,13 +14,13 @@ var tasks = [
 		"desc": "Find the Security Room"
 	},
 	{
-		"desc": "Find the Security Room Key"
+		"desc": "Use the map to find the exit"
 	},
 	{
-		"desc": "Find a way to escape the hospital"
+		"desc": "Find the Hammer"
 	},
 	{
-		"desc": "Find a Hammer"
+		"desc": "Use the Hammer to destroy the planks"
 	}
 ]
 

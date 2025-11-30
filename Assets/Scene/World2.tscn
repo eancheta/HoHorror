@@ -26,7 +26,6 @@ task_ui = NodePath("../VBoxContainer")
 transform = Transform3D(-0.048765406, -0.99352825, -0.102584206, 0.9987976, -0.04902404, 0, -0.0050290925, -0.10246086, 0.99472433, 18.934553, 0.70525163, -9.395665)
 
 [node name="VBoxContainer" parent="." index="86" instance=ExtResource("6_1cmjx")]
-anchors_preset = 1
 offset_left = -428.0
 offset_top = 36.0
 offset_right = -28.0
