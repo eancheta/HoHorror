@@ -5,7 +5,7 @@ extends CharacterBody3D
 # ================================
 const SPEED = 4.0
 const SPRINT_SPEED = 7.0
-const SPRINT_DURATION = 3.0
+const SPRINT_DURATION = 40.0
 const SPRINT_RECOVERY_RATE = 3.0
 const SLOWDOWN_SPEED = 2.0
 const GRAVITY = 9.8
