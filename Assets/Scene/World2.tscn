@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://yn5vqukpqa2v"]
+[gd_scene load_steps=17 format=3 uid="uid://yn5vqukpqa2v"]
 
 [ext_resource type="PackedScene" uid="uid://bnrliih3pt264" path="res://Assets/Scene/world.tscn" id="1_7cs14"]
 [ext_resource type="PackedScene" uid="uid://b22tx3yu40k7m" path="res://Items/HammerPickup.tscn" id="2_1pykf"]
@@ -7,14 +7,23 @@
 [ext_resource type="PackedScene" uid="uid://vv4jrb8ne5k6" path="res://Items/KeyPickup.tscn" id="4_f20hu"]
 [ext_resource type="PackedScene" uid="uid://dsf8rtx6qctx1" path="res://Items/LockPickPickup.tscn" id="5_xqbh8"]
 [ext_resource type="PackedScene" uid="uid://dwnj1iwkgjwed" path="res://Assets/UI/TaskUI.tscn" id="6_1cmjx"]
+[ext_resource type="PackedScene" uid="uid://o1nfhi4sfty7" path="res://Assets/Scene/RandomSoundPlayer.tscn" id="8_glsxr"]
+[ext_resource type="Script" uid="uid://btnugpgdar14c" path="res://Assets/Scritp/RandomSoundPlayer.gd" id="9_mxctj"]
+[ext_resource type="AudioStream" uid="uid://ddahnino0ddfm" path="res://Assets/SoundTrack/RandomSounds/creepy-female-ghost-whispers-430175.mp3" id="10_8ldwi"]
+[ext_resource type="AudioStream" uid="uid://jl67n0oqklhd" path="res://Assets/SoundTrack/RandomSounds/creepy-ghost-whisper-410564.mp3" id="11_x7c66"]
+[ext_resource type="AudioStream" uid="uid://dnoifqopdsf4i" path="res://Assets/SoundTrack/RandomSounds/door-creaking-335491.mp3" id="12_ae2iw"]
+[ext_resource type="AudioStream" uid="uid://cn4i1lf2ebua0" path="res://Assets/SoundTrack/RandomSounds/ghost-scream-37774.mp3" id="13_yjnja"]
+[ext_resource type="AudioStream" uid="uid://b184rthoqsoh4" path="res://Assets/SoundTrack/RandomSounds/ghostly-laughing-147610.mp3" id="14_kswfa"]
+[ext_resource type="AudioStream" uid="uid://sk64h22vxa8m" path="res://Assets/SoundTrack/RandomSounds/halloween-ghost-whisper-410557.mp3" id="15_mnkdh"]
+[ext_resource type="AudioStream" uid="uid://cc23htdgvswt3" path="res://Assets/SoundTrack/RandomSounds/strange-whispers-415245.mp3" id="16_m0nul"]
 
 [node name="World" instance=ExtResource("1_7cs14")]
 
 [node name="Area3D" parent="Hospital_2/Sketchfab_model/MemoryZone02_fbx/RootNode/MZ2" index="135"]
-teleport_position = Vector3(14.648, 21.704, -113.33)
+teleport_position = Vector3(9.7, 13.225, -122.747)
 
 [node name="Marker3D" type="Marker3D" parent="." index="5"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.795023, 21.703802, -113.32983)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.700013, 13.225366, -122.74674)
 
 [node name="Sewers" parent="." index="6" instance=ExtResource("2_lxep3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.378363, -119.704895)
@@ -41,4 +50,12 @@ offset_top = 36.0
 offset_right = -28.0
 offset_bottom = 118.0
 
+[node name="RandomSoundPlayer" parent="." index="99" instance=ExtResource("8_glsxr")]
+script = ExtResource("9_mxctj")
+sounds = Array[AudioStream]([ExtResource("10_8ldwi"), ExtResource("11_x7c66"), ExtResource("12_ae2iw"), ExtResource("13_yjnja"), ExtResource("14_kswfa"), ExtResource("15_mnkdh"), ExtResource("16_m0nul"), ExtResource("16_m0nul")])
+
+[node name="AudioPlayer" parent="RandomSoundPlayer" index="0"]
+script = null
+
 [editable path="Hospital_2"]
+[editable path="RandomSoundPlayer"]
