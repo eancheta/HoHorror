@@ -1,0 +1,89 @@
+[gd_scene load_steps=9 format=3 uid="uid://fmf6assiygij"]
+
+[ext_resource type="FontFile" uid="uid://bmcqf7fxs7uby" path="res://Assets/font/SCARYNIZO2.otf" id="1_kr48h"]
+
+[sub_resource type="Animation" id="Animation_k1xbo"]
+resource_name = "map"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Label:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4, 6, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": ["\"A map? ...No, this is a mess.", "It says 'Exit' everywhere. God, look at these handprints...", "Someone was clearly trying to get out and failed.", "I need to focus—I have to find the path that Lead me escape here", ""]
+}
+
+[sub_resource type="Animation" id="Animation_5ahvv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Label:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["\"A map? ...No, this is a mess."]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vat6h"]
+_data = {
+&"RESET": SubResource("Animation_5ahvv"),
+&"map": SubResource("Animation_k1xbo")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kr48h"]
+animation = &"map"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k1xbo"]
+animation = &"map"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_5ahvv"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_kr48h")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_k1xbo")
+blend_point_1/pos = 1.0
+min_space = 0.0
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_vat6h"]
+nodes/output/position = Vector2(540, 60)
+nodes/BlendSpace1D/node = SubResource("AnimationNodeBlendSpace1D_5ahvv")
+nodes/BlendSpace1D/position = Vector2(340, 40)
+node_connections = [&"output", 0, &"BlendSpace1D"]
+
+[node name="see map" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_left = 159.0
+offset_top = 514.0
+offset_right = 1032.0
+offset_bottom = 647.0
+theme_override_fonts/font = ExtResource("1_kr48h")
+theme_override_font_sizes/font_size = 33
+text = "\"A map? ...No, this is a mess."
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_vat6h")
+}
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeBlendTree_vat6h")
+anim_player = NodePath("../AnimationPlayer")
+parameters/BlendSpace1D/blend_position = 0.0
