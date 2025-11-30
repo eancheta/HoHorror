@@ -26,10 +26,23 @@ var mouse_delta := Vector2.ZERO
 @onready var camera = $Head/Camera3D
 
 # ================================
+# --- AUDIO ADDITIONS ---
+# ================================
+@onready var walk_sound = $WalkPlayer
+@onready var sprint_sound = $SprintPlayer
+@onready var exhaust_sound = $ExhaustPlayer
+
+var footstep_timer := 0.0
+const WALK_STEP_RATE := 0.5
+const SPRINT_STEP_RATE := 0.3
+
+
+# ================================
 # READY
 # ================================
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
 
 # ================================
 # --- INPUT ---
@@ -37,6 +50,7 @@ func _ready():
 func _input(event):
 	if event is InputEventMouseMotion:
 		mouse_delta = event.relative
+
 
 # ================================
 # --- MOVEMENT ---
@@ -76,11 +90,18 @@ func _physics_process(delta):
 	if sprint_timer <= 0 and not is_exhausted:
 		is_exhausted = true
 		exhaust_timer = SPRINT_DURATION
+		
+		# Play exhaustion sound once
+		exhaust_sound.play()
 
 	if is_exhausted:
 		exhaust_timer -= delta
 		if exhaust_timer <= 0:
 			is_exhausted = false
+
+			# Stop exhaustion sound when recovered
+			if exhaust_sound.playing:
+				exhaust_sound.stop()
 
 	var current_speed = SPEED
 	if is_sprinting:
@@ -99,3 +120,35 @@ func _physics_process(delta):
 		velocity.y -= GRAVITY * delta
 
 	move_and_slide()
+
+
+	# ================================
+	# --- FOOTSTEP AUDIO SYSTEM ---
+	# ================================
+	var is_moving = direction != Vector3.ZERO
+	footstep_timer -= delta
+
+	if is_on_floor() and is_moving:
+		# Sprint footsteps
+		if is_sprinting:
+			if footstep_timer <= 0:
+				sprint_sound.play()
+				footstep_timer = SPRINT_STEP_RATE
+
+		# Normal walking footsteps
+		elif not is_exhausted:
+			if footstep_timer <= 0:
+				walk_sound.play()
+				footstep_timer = WALK_STEP_RATE
+
+	else:
+		# Reset when not moving
+		footstep_timer = 0
+
+		# Stop walking sound
+		if walk_sound.playing:
+			walk_sound.stop()
+
+		# Stop sprinting sound
+		if sprint_sound.playing:
+			sprint_sound.stop()
