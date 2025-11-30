@@ -8,9 +8,12 @@ var open_distance: float = 3.0        # Distance within which player/NPC can ope
 var opened = false
 
 # --- EXPORTS ---
-@export var door_hint: Label          
-@export var player: Node3D            
-@export var debug: bool = true        
+@export var door_hint: Label          # Optional: assign a Label to show hints
+@export var player: Node3D            # Optional: assign your player node
+@export var debug: bool = true        # Enable debug prints
+
+# --- NPC VARIABLES (New) ---
+var npc_doctor: Node3D = null         # Variable to store the Doctor
 
 @onready var anim_player = $AnimationPlayer
 
@@ -36,64 +39,69 @@ func _ready() -> void:
 	if door_hint:
 		door_hint.visible = false
 
-	if not player:
-		var scene_root := get_tree().get_current_scene()
-		if scene_root:
-			player = find_node_recursive(scene_root, "Player")
+	var scene_root := get_tree().get_current_scene()
+	
+	# 1. Find Player
+	if not player and scene_root:
+		player = find_node_recursive(scene_root, "Player")
+		if debug:
+			if player: print("[Door] Player auto-detected.")
+			else: print("[Door] Player NOT found.")
 
-# --- PHYSICS PROCESS (NEW: Auto-Detect NPC) ---
-func _physics_process(delta: float) -> void:
-	# If the door is already open, we don't need to check anything
-	if opened:
+	# 2. Find DOCTOR (New Logic)
+	if scene_root:
+		npc_doctor = find_node_recursive(scene_root, "DOCTOR")
+		if debug and npc_doctor:
+			print("[Door] DOCTOR NPC auto-detected.")
+
+# --- PROCESS LOOP (New Logic for NPC) ---
+func _process(delta: float) -> void:
+	# If the door is already open or we haven't found the doctor, do nothing
+	if opened or not npc_doctor:
 		return
 
-	# Check distance to all NPCs
-	var npcs = get_tree().get_nodes_in_group("npc")
-	for npc in npcs:
-		var dist = global_position.distance_to(npc.global_position)
-		if dist <= open_distance:
-			if debug: print("[Door] NPC nearby. Opening.")
-			open_door()
-			return # Stop checking, we are opening
+	# Check distance to Doctor
+	var dist = global_transform.origin.distance_to(npc_doctor.global_transform.origin)
+	
+	# If Doctor is inside the "Open Distance", trigger the door
+	if dist <= open_distance:
+		if debug:
+			print("[Door] Doctor is near (", dist, "). Opening.")
+		open_door()
 
-# --- INPUT HANDLER (Player Manual) ---
+# --- INPUT HANDLER (For Human Player) ---
 func _input(event: InputEvent) -> void:
 	if not player or opened:
 		return
 	if event is InputEventKey:
 		var key_event := event as InputEventKey
 		if key_event.pressed and not key_event.echo:
-			if key_event.keycode == KEY_E:  
+			if key_event.keycode == KEY_E:  # Correct constant in Godot 4
 				var distance = global_transform.origin.distance_to(player.global_transform.origin)
 				if distance <= open_distance:
 					if debug:
-						print("[Door] F pressed within range. Opening door.")
+						print("[Door] E pressed within range. Opening door.")
 					open_door()
+				elif debug:
+					print("[Door] E pressed but player too far:", distance)
 
 # --- DOOR LOGIC ---
 func open_door() -> void:
 	if opened:
 		return
 	opened = true
+	
 	if anim_player and anim_player.has_animation("open"):
 		anim_player.play("open")
+		
 	if debug:
 		print("[Door] Door opened.")
+		
+	# Wait for duration then close
 	await get_tree().create_timer(open_duration).timeout
 	close_door()
 
 func close_door() -> void:
-	# SAFETY CHECK: Don't close if NPC is still nearby!
-	var npcs = get_tree().get_nodes_in_group("npc")
-	for npc in npcs:
-		var dist = global_position.distance_to(npc.global_position)
-		if dist <= open_distance:
-			# NPC is still here. Wait 1 second and try closing again.
-			if debug: print("[Door] NPC still here, waiting...")
-			await get_tree().create_timer(1.0).timeout
-			close_door()
-			return
-
 	if anim_player and anim_player.has_animation("open"):
 		anim_player.play_backwards("open")
 	if debug:
