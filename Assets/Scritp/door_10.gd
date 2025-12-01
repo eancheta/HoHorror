@@ -2,7 +2,7 @@ extends Node3D
 
 # --- CONFIG ---
 var open_duration: float = 10.0       # Seconds the door stays open
-var open_distance: float = 3.0        # Distance within which player/NPC can open
+var open_distance: float = 10.0        # Distance within which player/NPC can open
 
 # --- STATE ---
 var opened = false
