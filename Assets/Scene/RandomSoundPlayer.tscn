@@ -11,10 +11,10 @@
 [ext_resource type="AudioStream" uid="uid://cc23htdgvswt3" path="res://Assets/SoundTrack/RandomSounds/strange-whispers-415245.mp3" id="9_b3ecm"]
 
 [node name="RandomSoundPlayer" type="Node3D"]
-
-[node name="AudioPlayer" type="AudioStreamPlayer" parent="."]
 script = ExtResource("1_v3d8t")
 sounds = Array[AudioStream]([ExtResource("2_ivut4"), ExtResource("3_st2p6"), ExtResource("4_usqr2"), ExtResource("5_elxr1"), ExtResource("6_xu3p1"), ExtResource("7_abno5"), ExtResource("8_5pv6r"), ExtResource("9_b3ecm")])
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="."]
 
 [node name="Timer" type="Timer" parent="."]
 one_shot = true
