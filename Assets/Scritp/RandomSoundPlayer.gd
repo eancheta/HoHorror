@@ -4,8 +4,8 @@ extends Node
 # --- CONFIG: RANDOM SOUNDS ---
 # ================================
 @export var sounds: Array[AudioStream] = []       # Drag your random Audio files here
-@export var min_delay: float = 5.0
-@export var max_delay: float = 20.0
+@export var min_delay: float = 30.0
+@export var max_delay: float = 500.0
 
 @export var randomize_pitch := true
 @export var pitch_min := 0.95
