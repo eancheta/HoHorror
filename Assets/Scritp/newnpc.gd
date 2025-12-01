@@ -122,6 +122,21 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	# -------------------------
+	# FALL DETECTION & TELEPORT
+	# -------------------------
+	if global_position.y < -10.0:  # Change value depending on your map
+		if teleport_marker:
+			global_position = teleport_marker.global_position
+		else:
+			global_position = Vector3(18.545, 0.563, -9.225)
+
+		velocity = Vector3.ZERO
+		nav_agent.target_position = target_position
+		_last_position = global_position
+		_stuck_time = 0.0
+		return  # stop frame to avoid errors
+
+	# -------------------------
 	# STUCK DETECTION & TELEPORT
 	# -------------------------
 	var moved_dist = global_position.distance_to(_last_position)
@@ -137,19 +152,15 @@ func _physics_process(delta: float) -> void:
 	_last_position = global_position
 
 	if _stuck_time >= stuck_timeout:
-		# TELEPORT TO MARKER3D POSITION
 		if teleport_marker:
 			global_position = teleport_marker.global_position
 		else:
-			# fallback coords if marker is missing
 			global_position = Vector3(-0.81, 1.045, -10.8)
 
 		velocity = Vector3.ZERO
 		_stuck_time = 0.0
 		_last_position = global_position
-
 		nav_agent.target_position = target_position
-	# -------------------------
 
 	if not is_chasing and nav_agent.is_navigation_finished():
 		_make_random_target()
