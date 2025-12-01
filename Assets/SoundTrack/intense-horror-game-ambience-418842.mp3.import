@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/intense-horror-game-ambience-418842.mp3-8b35d
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0
