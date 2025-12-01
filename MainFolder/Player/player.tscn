@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://xg7r6gvvy40h"]
+[gd_scene load_steps=12 format=3 uid="uid://xg7r6gvvy40h"]
 
 [ext_resource type="Script" uid="uid://xeahywavdsu4" path="res://MainFolder/Player/player.gd" id="1_l8h54"]
 [ext_resource type="Script" uid="uid://1t7g6s78j82y" path="res://MainFolder/Player/Head.gd" id="2_4ntmi"]
@@ -6,6 +6,8 @@
 [ext_resource type="AudioStream" uid="uid://bdnkjstgppxkd" path="res://Assets/SoundTrack/Walking.mp3" id="4_bnw5b"]
 [ext_resource type="AudioStream" uid="uid://dkswg8qjtrtb6" path="res://Assets/SoundTrack/Running.mp3" id="5_88em0"]
 [ext_resource type="AudioStream" uid="uid://bl8yrxxgiac88" path="res://Assets/SoundTrack/Out_of_breath.mp3" id="6_wgjgr"]
+[ext_resource type="AudioStream" uid="uid://yqjpivq2g63u" path="res://Assets/SoundTrack/Sinister.mp3" id="7_wgjgr"]
+[ext_resource type="AudioStream" uid="uid://dk63lnrlo4jb0" path="res://Assets/SoundTrack/spooky-ambience-212885.mp3" id="8_8k8hl"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hvfyp"]
 radius = 0.4
@@ -67,3 +69,11 @@ parameters/looping = false
 [node name="ExhaustPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_wgjgr")
 parameters/looping = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_wgjgr")
+autoplay = true
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_8k8hl")
+autoplay = true

@@ -1,8 +1,7 @@
-[gd_scene load_steps=83 format=3 uid="uid://cru4ewhsnv64f"]
+[gd_scene load_steps=82 format=3 uid="uid://cru4ewhsnv64f"]
 
 [ext_resource type="PackedScene" uid="uid://cpvuuwxtpjxnm" path="res://Assets/Map/the_hospital_4_of_4.glb" id="1_wijef"]
 [ext_resource type="Script" uid="uid://d1gp45l42n2dc" path="res://Assets/Scritp/door_1.gd" id="2_f86ju"]
-[ext_resource type="Script" uid="uid://kop3men5dndk" path="res://Assets/Scritp/door_3.gd" id="2_y5u3p"]
 [ext_resource type="Script" uid="uid://c75vekmgan7bw" path="res://Assets/Scene/door_5.gd" id="3_bvf66"]
 [ext_resource type="Script" uid="uid://bhlpl46fhogw5" path="res://Assets/Scritp/door_6.gd" id="3_kl15i"]
 [ext_resource type="Script" uid="uid://cuxk4ixsbcaki" path="res://Assets/Scritp/door_7.gd" id="3_qwcwe"]
@@ -588,7 +587,7 @@ libraries = {
 }
 
 [node name="door3" parent="Sketchfab_model/MemoryZone04_fbx/RootNode/MZ4" index="37"]
-script = ExtResource("2_y5u3p")
+script = ExtResource("4_bvf66")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_model/MemoryZone04_fbx/RootNode/MZ4/door3/door3_90_m_0" index="0"]
 
