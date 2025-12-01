@@ -1,28 +1,13 @@
 extends Area3D
 
-var ending_scene_resource = preload("res://MainFolder/Dialog/2_nd_ending.tscn")
-var title_screen_path = "res://MainFolder/TitleScreen/title_screen.tscn"
+# Set where the player should be teleported
+var teleport_position: Vector3 = Vector3(10.341, 76.436, -1.676)
 
-func _on_body_entered(body):
-	if body.name == "Player":
-		call_deferred("_start_ending_sequence", body)
-
-func _start_ending_sequence(player):
-	var ending_instance = ending_scene_resource.instantiate()
-	get_tree().root.add_child(ending_instance)
-
-	if player.has_method("set_physics_process"):
-		player.set_physics_process(false)
-
-	# Wait 10 seconds
-	await get_tree().create_timer(10.0).timeout
-
-	# >>> REMOVE the ending scene <<<
-	if is_instance_valid(ending_instance):
-		ending_instance.queue_free()
-
-	# Go to the Title Screen
-	get_tree().change_scene_to_file(title_screen_path)
-
-	# Make mouse visible
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+func _on_body_entered(body: Node3D) -> void:
+	# Check if the body is the player
+	if body.name == "Player":  # Or check by group: body.is_in_group("player")
+		body.global_transform.origin = teleport_position
+		
+func _teleport_player(body):
+	body.velocity = Vector3.ZERO
+	body.global_position = teleport_position
